@@ -1,0 +1,3688 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Платформа — Веб-дизайн</title>
+<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700&family=Fraunces:opsz,wght@9..144,400;9..144,600;9..144,700&display=swap" rel="stylesheet">
+<style>
+  :root {
+    /* ─ Base palette ─ */
+    --bg: #0E0E12;
+    --surface: #17171E;
+    --surface-2: #1F1F2A;
+    --border: #2A2A38;
+    --text: #E8E6F0;
+    --text-dim: #8B89A0;
+    --accent: #A78BFA;
+    --accent-dim: #A78BFA22;
+    --accent-dark: #7C3AED;
+    --warm: #FF6B4A;
+
+    /* ─ Semantic colors ─ */
+    --danger: #FF4A6B;
+    --danger-dim: #FF4A6B22;
+    --warning: #FBBF24;
+    --warning-dim: #FBBF2422;
+    --success: #34D399;
+    --success-dim: #34D39922;
+    --video: #7B73FF;
+    --video-dim: #3B2FFF22;
+
+    /* ─ Border radius ─ */
+    --radius: 14px;
+    --radius-sm: 8px;
+    --radius-md: 12px;
+    --radius-lg: 16px;
+    --radius-full: 99px;
+
+    /* ─ Typography ─ */
+    --text-xs: 10px;
+    --text-sm: 12px;
+    --text-base: 14px;
+    --text-lg: 16px;
+    --text-xl: 20px;
+    --text-2xl: 28px;
+    --text-3xl: 32px;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  /* ─── Reusable UI Components ─── */
+  .card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 24px;
+  }
+  .card--compact { padding: 20px; }
+
+  .btn-primary {
+    padding: 10px 24px;
+    background: var(--accent);
+    color: var(--bg);
+    border: none;
+    border-radius: var(--radius-md);
+    font-family: 'Outfit', sans-serif;
+    font-size: var(--text-base);
+    font-weight: 500;
+    cursor: pointer;
+    transition: opacity 0.15s;
+  }
+  .btn-primary:hover { opacity: 0.9; }
+
+  .btn-secondary {
+    padding: 10px 20px;
+    background: none;
+    color: var(--text-dim);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-md);
+    font-family: 'Outfit', sans-serif;
+    font-size: var(--text-sm);
+    cursor: pointer;
+    transition: border-color 0.15s;
+  }
+  .btn-secondary:hover { border-color: var(--accent); color: var(--accent); }
+
+  .input {
+    width: 100%;
+    background: var(--surface-2);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-md);
+    padding: 10px 14px;
+    color: var(--text);
+    font-family: 'Outfit', sans-serif;
+    font-size: var(--text-base);
+    outline: none;
+    transition: border-color 0.15s;
+  }
+  .input:focus { border-color: var(--accent); }
+
+  .badge {
+    display: inline-block;
+    font-size: var(--text-xs);
+    padding: 3px 8px;
+    border-radius: 6px;
+    font-weight: 500;
+  }
+  .badge--accent { background: var(--accent-dim); color: var(--accent); }
+  .badge--warning { background: var(--warning-dim); color: var(--warning); }
+  .badge--danger { background: var(--danger-dim); color: var(--danger); }
+  .badge--success { background: var(--success-dim); color: var(--success); }
+
+  /* ─── Modal overlay ─── */
+  .modal-overlay {
+    display: none;
+    position: fixed;
+    inset: 0;
+    z-index: 200;
+    background: rgba(0,0,0,0.6);
+    backdrop-filter: blur(4px);
+    justify-content: center;
+    align-items: center;
+  }
+  .modal-overlay--heavy { background: rgba(0,0,0,0.7); backdrop-filter: blur(6px); z-index: 250; }
+  .modal-overlay--login { z-index: 300; background: var(--bg); backdrop-filter: none; }
+
+  .modal-card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-lg);
+    padding: 32px;
+    box-shadow: 0 24px 80px rgba(0,0,0,0.5);
+    max-height: 85vh;
+    overflow-y: auto;
+  }
+
+  /* ─── Input focus (login, modals) ─── */
+  .input-focus {
+    width: 100%;
+    background: var(--surface-2);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-md);
+    padding: 12px 14px;
+    color: var(--text);
+    font-family: 'Outfit', sans-serif;
+    font-size: var(--text-base);
+    outline: none;
+    transition: border-color 0.15s;
+  }
+  .input-focus:focus { border-color: var(--accent); }
+
+  /* ─── Danger button hover ─── */
+  .btn-danger {
+    padding: 9px 20px;
+    background: none;
+    color: var(--danger);
+    border: 1px solid var(--danger-dim);
+    border-radius: var(--radius-md);
+    font-family: 'Outfit', sans-serif;
+    font-size: var(--text-sm);
+    font-weight: 500;
+    cursor: pointer;
+    transition: all 0.15s;
+  }
+  .btn-danger:hover { background: var(--danger-dim); }
+
+  body {
+    font-family: 'Outfit', sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    min-height: 100vh;
+  }
+
+  /* ─── Sidebar ─── */
+  .sidebar {
+    width: 270px;
+    height: 100vh;
+    background: var(--surface);
+    border-right: 1px solid var(--border);
+    padding: 32px 20px;
+    display: flex;
+    flex-direction: column;
+    position: fixed;
+    top: 0;
+    left: 0;
+    z-index: 10;
+    overflow-y: auto;
+  }
+
+  .logo {
+    font-family: 'Fraunces', serif;
+    font-size: 26px;
+    font-weight: 700;
+    margin-bottom: 6px;
+    letter-spacing: -0.5px;
+  }
+  .logo span { color: var(--accent); }
+
+  .logo-sub {
+    font-size: 13px;
+    color: var(--text-dim);
+    margin-bottom: 36px;
+    letter-spacing: 0.5px;
+    text-transform: uppercase;
+  }
+
+  .nav-section {
+    font-size: 11px;
+    color: var(--text-dim);
+    text-transform: uppercase;
+    letter-spacing: 1.5px;
+    margin-bottom: 12px;
+    margin-top: 24px;
+  }
+
+  .nav-item {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 11px 14px;
+    border-radius: 10px;
+    font-size: 15px;
+    font-weight: 400;
+    color: var(--text-dim);
+    cursor: pointer;
+    transition: all 0.2s;
+    margin-bottom: 3px;
+  }
+  .nav-item:hover { background: var(--surface-2); color: var(--text); }
+  .nav-item.active {
+    background: var(--accent-dim);
+    color: var(--accent);
+    font-weight: 500;
+  }
+  .nav-item svg { width: 20px; height: 20px; flex-shrink: 0; }
+
+  .sidebar-bottom {
+    margin-top: auto;
+    padding-top: 18px;
+    border-top: 1px solid var(--border);
+  }
+
+  .user-card {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 6px;
+  }
+  .user-avatar {
+    width: 38px;
+    height: 38px;
+    border-radius: 50%;
+    background: linear-gradient(135deg, var(--accent), var(--warm));
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-weight: 600;
+    font-size: 14px;
+    color: var(--bg);
+  }
+  .user-name { font-size: 14px; font-weight: 500; }
+  .user-role { font-size: 12px; color: var(--text-dim); }
+
+  /* ─── Layout ─── */
+  .content-wrap {
+    margin-left: 270px;
+    display: flex;
+    min-height: 100vh;
+  }
+
+  .main {
+    flex: 1;
+    padding: 36px 44px;
+    min-width: 0;
+    max-width: 860px;
+  }
+
+  .right-panel {
+    width: 340px;
+    flex-shrink: 0;
+    padding: 36px 24px 36px 0;
+    display: flex;
+    flex-direction: column;
+    gap: 18px;
+  }
+
+  /* ─── Header ─── */
+  .page-header { margin-bottom: 32px; }
+  .page-header h1 {
+    font-family: 'Fraunces', serif;
+    font-size: 32px;
+    font-weight: 700;
+    letter-spacing: -0.5px;
+    margin-bottom: 6px;
+  }
+  .page-header p { color: var(--text-dim); font-size: 16px; }
+
+  /* ─── Progress bar ─── */
+  .progress-section {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 22px 26px;
+    margin-bottom: 28px;
+    display: flex;
+    align-items: center;
+    gap: 22px;
+  }
+  .progress-info { flex-shrink: 0; }
+  .progress-info .label { font-size: 12px; color: var(--text-dim); text-transform: uppercase; letter-spacing: 1px; }
+  .progress-info .value { font-size: 30px; font-weight: 700; font-family: 'Fraunces', serif; color: var(--accent); }
+  .progress-bar-wrap { flex: 1; }
+  .progress-bar-bg {
+    height: 8px;
+    background: var(--surface-2);
+    border-radius: 99px;
+    overflow: hidden;
+  }
+  .progress-bar-fill {
+    height: 100%;
+    width: 35%;
+    background: linear-gradient(90deg, var(--accent), #7C3AED);
+    border-radius: 99px;
+  }
+  .progress-text { font-size: 13px; color: var(--text-dim); margin-top: 6px; }
+
+  .module-pills {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+    margin-top: 10px;
+  }
+  .module-pill {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    padding: 4px 10px;
+    background: var(--surface-2);
+    border-radius: 8px;
+    font-size: 11px;
+    color: var(--text-dim);
+    transition: all 0.2s;
+  }
+  .module-pill.active {
+    background: var(--accent-dim);
+    color: var(--accent);
+  }
+  .module-pill.complete {
+    background: var(--accent);
+    color: var(--bg);
+  }
+  .module-pill-num {
+    font-weight: 600;
+  }
+  .module-pill-bar {
+    width: 32px;
+    height: 3px;
+    background: var(--border);
+    border-radius: 99px;
+    overflow: hidden;
+  }
+  .module-pill.active .module-pill-bar { background: #A78BFA44; }
+  .module-pill.complete .module-pill-bar { background: #0E0E1244; }
+  .module-pill-bar-fill {
+    height: 100%;
+    border-radius: 99px;
+    background: var(--accent);
+    transition: width 0.3s;
+  }
+  .module-pill.complete .module-pill-bar-fill { background: var(--bg); }
+
+  /* ─── Modules ─── */
+  .modules-grid {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+  }
+
+  .module-card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    overflow: hidden;
+    cursor: pointer;
+    transition: all 0.25s;
+  }
+  .module-card:hover {
+    border-color: var(--accent);
+    transform: translateY(-1px);
+    box-shadow: 0 6px 24px #A78BFA08;
+  }
+
+  .module-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 18px 24px;
+  }
+  .module-left { display: flex; align-items: center; gap: 16px; }
+
+  .module-num {
+    width: 40px;
+    height: 40px;
+    border-radius: 10px;
+    background: var(--surface-2);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-family: 'Fraunces', serif;
+    font-weight: 700;
+    font-size: 17px;
+    color: var(--text-dim);
+    flex-shrink: 0;
+  }
+  .module-card.active .module-num { background: var(--accent); color: var(--bg); }
+  .module-card.done .module-num { background: var(--accent-dim); color: var(--accent); }
+  .module-card.locked { opacity: 0.45; }
+  .module-card.locked:hover { opacity: 0.6; transform: none; box-shadow: none; border-color: var(--border); }
+  .module-card.locked .module-num svg { width: 16px; height: 16px; }
+
+  .module-title { font-size: 16px; font-weight: 500; }
+  .module-meta { font-size: 13px; color: var(--text-dim); margin-top: 2px; }
+
+  .module-status {
+    font-size: 12px;
+    padding: 4px 12px;
+    border-radius: 99px;
+    font-weight: 500;
+    letter-spacing: 0.3px;
+    flex-shrink: 0;
+  }
+  .status-done { background: var(--accent-dim); color: var(--accent); }
+  .status-current { background: var(--warm); color: #fff; }
+  .status-locked { background: var(--surface-2); color: var(--text-dim); }
+
+  .module-lessons {
+    border-top: 1px solid var(--border);
+    padding: 6px 20px 14px;
+    display: none;
+  }
+  .module-card.open .module-lessons { display: block; }
+
+  .lesson-row {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 10px 0;
+    font-size: 14px;
+    color: var(--text);
+    border-bottom: 1px solid var(--border);
+    cursor: pointer;
+    transition: color 0.3s;
+  }
+  .lesson-row:last-child { border-bottom: none; }
+  .lesson-row:hover { color: #fff; }
+  .lesson-row.completed {
+    color: var(--text-dim);
+    opacity: 0.6;
+  }
+  .lesson-row.completed:hover {
+    opacity: 0.8;
+  }
+  .lesson-row.highlighted {
+    background: var(--accent-dim);
+    border-radius: 8px;
+    margin: 0 -8px;
+    padding-left: 8px;
+    padding-right: 8px;
+    animation: highlightFade 2s ease forwards;
+  }
+  @keyframes highlightFade {
+    0% { background: var(--accent-dim); }
+    70% { background: var(--accent-dim); }
+    100% { background: transparent; }
+  }
+
+  .lesson-check-zone {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 36px;
+    height: 36px;
+    flex-shrink: 0;
+    cursor: pointer;
+    border-radius: 50%;
+    transition: background 0.15s;
+    margin: -9px -9px -9px -4px;
+  }
+  .lesson-check-zone:hover {
+    background: var(--accent-dim);
+  }
+
+  .lesson-check {
+    width: 18px;
+    height: 18px;
+    border-radius: 50%;
+    border: 2px solid var(--border);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    font-size: 10px;
+    pointer-events: none;
+    transition: all 0.2s;
+    user-select: none;
+  }
+  .lesson-check-zone:hover .lesson-check {
+    border-color: var(--accent);
+    transform: scale(1.1);
+  }
+  .lesson-check.checked {
+    border-color: var(--accent);
+    background: var(--accent);
+    color: var(--bg);
+    animation: checkPop 0.25s ease;
+  }
+  @keyframes checkPop {
+    0% { transform: scale(0.8); }
+    50% { transform: scale(1.2); }
+    100% { transform: scale(1); }
+  }
+
+  .lesson-type {
+    font-size: 10px;
+    padding: 3px 8px;
+    border-radius: 5px;
+    text-transform: uppercase;
+    letter-spacing: 0.4px;
+    font-weight: 500;
+    margin-left: auto;
+    flex-shrink: 0;
+  }
+  .type-video { background: #3B2FFF22; color: #7B73FF; }
+  .type-practice { background: #FF6B4A22; color: var(--warm); }
+  .type-quiz { background: #A78BFA22; color: var(--accent); }
+  .type-workshop { background: #34D39922; color: #34D399; }
+  .type-stream { background: #FF4A6B22; color:var(--danger); }
+  .type-tea { background: #FBBF2422; color:var(--warning); }
+
+  .lesson-duration {
+    font-size: 12px;
+    color: var(--text-dim);
+    flex-shrink: 0;
+    min-width: 42px;
+    text-align: right;
+  }
+
+  /* ─── Calendar Widget ─── */
+  .calendar-widget {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 18px;
+  }
+  .cal-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 14px;
+  }
+  .cal-head h3 {
+    font-family: 'Fraunces', serif;
+    font-size: 17px;
+    font-weight: 600;
+  }
+  .cal-nav {
+    display: flex;
+    gap: 4px;
+  }
+  .cal-nav button {
+    width: 28px;
+    height: 28px;
+    border-radius: 7px;
+    border: 1px solid var(--border);
+    background: var(--surface-2);
+    color: var(--text-dim);
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 14px;
+    transition: all 0.15s;
+  }
+  .cal-nav button:hover { border-color: var(--accent); color: var(--text); }
+
+  .cal-grid {
+    display: grid;
+    grid-template-columns: repeat(7, 1fr);
+    gap: 2px;
+  }
+  .cal-weekday {
+    text-align: center;
+    font-size: 10px;
+    color: var(--text-dim);
+    text-transform: uppercase;
+    letter-spacing: 0.3px;
+    padding-bottom: 6px;
+  }
+  .cal-day {
+    aspect-ratio: 1;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 8px;
+    font-size: 13px;
+    color: var(--text-dim);
+    cursor: pointer;
+    transition: all 0.15s;
+    position: relative;
+  }
+  .cal-day:hover { background: var(--surface-2); color: var(--text); }
+  .cal-day.today { background: var(--accent); color: var(--bg); font-weight: 600; }
+  .cal-day.has-event::after {
+    content: '';
+    position: absolute;
+    bottom: 3px;
+    width: 4px;
+    height: 4px;
+    border-radius: 50%;
+    background: var(--warm);
+  }
+  .cal-day.today.has-event::after { background: var(--bg); }
+  .cal-day.other-month { color: #2A2A38; }
+  .cal-day.sunday { color: #555; font-style: italic; }
+  .cal-day.sunday::before { content: ''; position: absolute; inset: 2px; border-radius: 6px; background: repeating-linear-gradient(135deg, transparent, transparent 3px, #2A2A3822 3px, #2A2A3822 4px); pointer-events: none; }
+  .cal-day.selected { background: var(--surface-2); color: var(--text); outline: 2px solid var(--accent); outline-offset: -2px; }
+  .cal-day.today.selected { background: var(--accent); color: var(--bg); }
+
+  .day-events {
+    margin-top: 14px;
+    padding-top: 14px;
+    border-top: 1px solid var(--border);
+  }
+  .day-events-title {
+    font-size: 11px;
+    color: var(--text-dim);
+    text-transform: uppercase;
+    letter-spacing: 0.8px;
+    margin-bottom: 8px;
+  }
+  .week-events-section {
+    margin-top: 12px;
+    padding-top: 12px;
+    border-top: 1px solid var(--border);
+  }
+  .week-events-label {
+    font-size: 10px;
+    color: var(--text-dim);
+    text-transform: uppercase;
+    letter-spacing: 0.8px;
+    margin-bottom: 6px;
+  }
+  .week-event-card {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 6px 10px;
+    background: var(--surface-2);
+    border-radius: 8px;
+    margin-bottom: 4px;
+    font-size: 11px;
+  }
+  .week-event-day {
+    font-size: 10px;
+    color: var(--text-dim);
+    min-width: 22px;
+    font-weight: 600;
+  }
+  .event-card {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 8px 10px;
+    background: var(--surface-2);
+    border-radius: 8px;
+    margin-bottom: 5px;
+    cursor: pointer;
+    transition: all 0.15s;
+  }
+  .event-card:hover { outline: 1px solid var(--accent); }
+  .event-dot {
+    width: 6px;
+    height: 6px;
+    border-radius: 50%;
+    flex-shrink: 0;
+  }
+  .dot-video { background: #7B73FF; }
+  .dot-practice { background: var(--warm); }
+  .dot-deadline { background: #FF4A6B; }
+  .dot-stream { background: #FBBF24; }
+  .dot-subbotnik { background: #34D399; }
+  .dot-rest { background: #555; }
+  .event-info { flex: 1; min-width: 0; }
+  .event-name { font-size: 13px; font-weight: 500; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .event-meta { font-size: 11px; color: var(--text-dim); margin-top: 1px; }
+  .event-time { font-size: 11px; color: var(--text-dim); flex-shrink: 0; }
+  .no-events { font-size: 13px; color: var(--text-dim); padding: 4px 0; }
+
+  /* ─── Students Table ─── */
+  .students-widget {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 18px;
+  }
+  .students-widget h3 {
+    font-family: 'Fraunces', serif;
+    font-size: 17px;
+    font-weight: 600;
+    margin-bottom: 14px;
+  }
+
+  .student-row {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 9px 0;
+    border-bottom: 1px solid var(--border);
+  }
+  .student-row:last-child { border-bottom: none; }
+
+  .student-ava {
+    width: 30px;
+    height: 30px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-weight: 600;
+    font-size: 11px;
+    color: var(--bg);
+    flex-shrink: 0;
+  }
+
+  .student-info { flex: 1; min-width: 0; }
+  .student-name-text {
+    font-size: 13px;
+    font-weight: 500;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+  .student-handle {
+    font-size: 11px;
+    color: var(--text-dim);
+    margin-top: 1px;
+  }
+
+  .student-progress {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    flex-shrink: 0;
+  }
+  .student-bar {
+    width: 60px;
+    height: 5px;
+    background: var(--surface-2);
+    border-radius: 99px;
+    overflow: hidden;
+  }
+  .student-bar-fill {
+    height: 100%;
+    border-radius: 99px;
+  }
+  .student-pct {
+    font-size: 11px;
+    font-weight: 600;
+    min-width: 32px;
+    text-align: right;
+  }
+
+  .student-status {
+    font-size: 9px;
+    padding: 2px 7px;
+    border-radius: 99px;
+    font-weight: 500;
+    flex-shrink: 0;
+  }
+  .st-excellent { background: var(--accent-dim); color: var(--accent); }
+  .st-good { background: #3B82F622; color: #60A5FA; }
+  .st-behind { background: #FF6B4A22; color: var(--warm); }
+  .st-risk { background: #FF4A6B22; color:var(--danger); }
+
+  /* ─── Lesson View ─── */
+  .view-lesson {
+    display: none;
+    margin-left: 270px;
+    flex: 1;
+    padding: 36px 44px;
+    max-width: none;
+  }
+  .view-lesson.show { display: block; }
+  .view-lesson .back-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    font-size: 13px;
+    color: var(--text-dim);
+    cursor: pointer;
+    margin-bottom: 24px;
+    transition: color 0.15s;
+  }
+  .view-lesson .back-btn:hover { color: var(--text); }
+
+  .video-placeholder {
+    width: 100%;
+    aspect-ratio: 16/9;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin-bottom: 24px;
+    position: relative;
+    overflow: hidden;
+  }
+  .video-placeholder::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: radial-gradient(circle at center, var(--accent-dim), transparent 70%);
+  }
+  .play-btn {
+    width: 56px;
+    height: 56px;
+    border-radius: 50%;
+    background: var(--accent);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    z-index: 1;
+    cursor: pointer;
+    transition: transform 0.2s;
+  }
+  .play-btn:hover { transform: scale(1.1); }
+  .play-btn svg { fill: var(--bg); width: 22px; height: 22px; margin-left: 2px; }
+
+  .lesson-content h2 {
+    font-family: 'Fraunces', serif;
+    font-size: 28px;
+    font-weight: 700;
+    margin-bottom: 8px;
+  }
+  .lesson-content .meta {
+    font-size: 14px;
+    color: var(--text-dim);
+    margin-bottom: 18px;
+    display: flex;
+    gap: 16px;
+  }
+  .lesson-content .description {
+    font-size: 15px;
+    line-height: 1.75;
+    color: var(--text-dim);
+    max-width: 620px;
+  }
+  .lesson-content .description a {
+    color: var(--accent);
+    text-decoration: none;
+    border-bottom: 1px solid var(--accent-dim);
+    transition: border-color 0.15s;
+  }
+  .lesson-content .description a:hover {
+    border-color: var(--accent);
+  }
+
+  /* ─── Practice content ─── */
+  .practice-body {
+    max-width: 620px;
+  }
+  .practice-body h3 {
+    font-family: 'Fraunces', serif;
+    font-size: 17px;
+    font-weight: 600;
+    margin: 20px 0 8px;
+  }
+  .practice-body p {
+    font-size: 13px;
+    line-height: 1.75;
+    color: var(--text-dim);
+    margin-bottom: 10px;
+  }
+  .practice-body ul {
+    list-style: none;
+    padding: 0;
+    margin-bottom: 12px;
+  }
+  .practice-body ul li {
+    font-size: 13px;
+    line-height: 1.75;
+    color: var(--text-dim);
+    padding-left: 20px;
+    position: relative;
+    margin-bottom: 4px;
+  }
+  .practice-body ul li::before {
+    content: attr(data-emoji);
+    position: absolute;
+    left: 0;
+  }
+
+  .practice-link-card {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    padding: 14px 18px;
+    background: var(--surface-2);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    cursor: pointer;
+    transition: all 0.2s;
+    margin: 14px 0;
+  }
+  .practice-link-card:hover {
+    border-color: var(--accent);
+    transform: translateY(-1px);
+    box-shadow: 0 4px 16px #A78BFA08;
+  }
+  .practice-link-icon {
+    width: 42px;
+    height: 42px;
+    border-radius: 10px;
+    background: var(--accent-dim);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 20px;
+    flex-shrink: 0;
+  }
+  .practice-link-info {
+    flex: 1;
+  }
+  .practice-link-title {
+    font-size: 13px;
+    font-weight: 500;
+    color: var(--text);
+  }
+  .practice-link-sub {
+    font-size: 11px;
+    color: var(--text-dim);
+    margin-top: 2px;
+  }
+  .practice-link-arrow {
+    color: var(--accent);
+    font-size: 16px;
+    flex-shrink: 0;
+  }
+
+  .practice-banner {
+    border-radius: 12px;
+    padding: 18px 22px;
+    margin: 16px 0;
+    border: 1px solid var(--border);
+  }
+  .practice-banner.tip {
+    background: #A78BFA0A;
+    border-color: #A78BFA33;
+  }
+  .practice-banner.warning {
+    background: #FF6B4A0A;
+    border-color: #FF6B4A33;
+  }
+  .practice-banner p {
+    margin: 0;
+  }
+  .lesson-nav {
+    display: flex;
+    gap: 10px;
+    margin-top: 28px;
+  }
+  .lesson-nav button {
+    padding: 9px 20px;
+    border-radius: 10px;
+    border: 1px solid var(--border);
+    background: var(--surface);
+    color: var(--text);
+    font-family: 'Outfit', sans-serif;
+    font-size: 12px;
+    font-weight: 500;
+    cursor: pointer;
+    transition: all 0.15s;
+  }
+  .lesson-nav button:hover { border-color: var(--accent); }
+  .lesson-nav button.primary { background: var(--accent); color: var(--bg); border-color: var(--accent); }
+  .lesson-nav button.primary:hover { opacity: 0.9; }
+
+  /* ─── Toast ─── */
+  .toast {
+    position: fixed;
+    bottom: 28px;
+    left: 50%;
+    transform: translateX(-50%) translateY(80px);
+    background: var(--surface);
+    border: 1px solid var(--accent);
+    color: var(--text);
+    padding: 10px 22px;
+    border-radius: 12px;
+    font-size: 14px;
+    font-weight: 500;
+    z-index: 999;
+    opacity: 0;
+    transition: all 0.35s cubic-bezier(.4,0,.2,1);
+    pointer-events: none;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    box-shadow: 0 8px 32px rgba(0,0,0,0.4);
+  }
+  .toast.show {
+    transform: translateX(-50%) translateY(0);
+    opacity: 1;
+  }
+  .toast-icon {
+    width: 18px;
+    height: 18px;
+    border-radius: 50%;
+    background: var(--accent);
+    color: var(--bg);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 11px;
+    flex-shrink: 0;
+  }
+
+  /* ─── Search ─── */
+  .search-btn {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    padding: 9px 16px;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    color: var(--text-dim);
+    font-family: 'Outfit', sans-serif;
+    font-size: 14px;
+    cursor: pointer;
+    transition: all 0.2s;
+  }
+  .search-btn:hover { border-color: var(--accent); color: var(--text); }
+  .search-btn svg { width: 16px; height: 16px; flex-shrink: 0; }
+  .search-btn kbd {
+    font-family: 'Outfit', sans-serif;
+    font-size: 11px;
+    padding: 2px 6px;
+    background: var(--surface-2);
+    border-radius: 4px;
+    color: var(--text-dim);
+    margin-left: 8px;
+  }
+
+  .search-overlay {
+    display: none;
+    position: fixed;
+    inset: 0;
+    z-index: 100;
+    background: rgba(0,0,0,0.6);
+    backdrop-filter: blur(4px);
+    justify-content: center;
+    padding-top: 12vh;
+  }
+  .search-overlay.open { display: flex; }
+
+  .search-modal {
+    width: 560px;
+    max-height: 70vh;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 16px;
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+    box-shadow: 0 24px 80px rgba(0,0,0,0.5);
+  }
+
+  .search-input-wrap {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 16px 20px;
+    border-bottom: 1px solid var(--border);
+  }
+  .search-input-wrap svg { width: 20px; height: 20px; color: var(--text-dim); flex-shrink: 0; }
+  .search-input {
+    flex: 1;
+    background: none;
+    border: none;
+    outline: none;
+    color: var(--text);
+    font-family: 'Outfit', sans-serif;
+    font-size: 16px;
+  }
+  .search-input::placeholder { color: var(--text-dim); }
+  .search-close {
+    padding: 4px 10px;
+    background: var(--surface-2);
+    border: none;
+    border-radius: 6px;
+    color: var(--text-dim);
+    font-size: 12px;
+    cursor: pointer;
+    font-family: 'Outfit', sans-serif;
+  }
+  .search-close:hover { color: var(--text); }
+
+  .search-results {
+    flex: 1;
+    overflow-y: auto;
+    padding: 8px 0;
+  }
+  .search-empty {
+    padding: 32px 20px;
+    text-align: center;
+    color: var(--text-dim);
+    font-size: 14px;
+  }
+
+  .search-result-item {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    padding: 12px 20px;
+    cursor: pointer;
+    transition: background 0.15s;
+  }
+  .search-result-item:hover { background: var(--surface-2); }
+
+  .sr-icon {
+    width: 36px;
+    height: 36px;
+    border-radius: 8px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 14px;
+    flex-shrink: 0;
+  }
+  .sr-icon.video { background: #3B2FFF22; color: #7B73FF; }
+  .sr-icon.practice { background: #FF6B4A22; color: var(--warm); }
+  .sr-icon.quiz { background: #A78BFA22; color: var(--accent); }
+
+  .sr-info { flex: 1; min-width: 0; }
+  .sr-title {
+    font-size: 14px;
+    font-weight: 500;
+    color: var(--text);
+  }
+  .sr-title mark {
+    background: none;
+    color: var(--accent);
+    font-weight: 600;
+  }
+  .sr-meta {
+    font-size: 12px;
+    color: var(--text-dim);
+    margin-top: 2px;
+    display: flex;
+    gap: 8px;
+    align-items: center;
+  }
+
+  .sr-badge {
+    font-size: 10px;
+    padding: 2px 8px;
+    border-radius: 99px;
+    font-weight: 500;
+  }
+  .sr-badge.open { background: var(--accent-dim); color: var(--accent); }
+  .sr-badge.locked { background: var(--surface-2); color: var(--text-dim); display: flex; align-items: center; gap: 4px; }
+  .sr-badge.locked svg { width: 10px; height: 10px; }
+
+  /* ─── Admin edit mode ─── */
+  .admin-edit-btn {
+    display: none;
+    width: 28px;
+    height: 28px;
+    border-radius: 7px;
+    border: 1px solid var(--border);
+    background: var(--surface-2);
+    color: var(--text-dim);
+    cursor: pointer;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    transition: all 0.15s;
+  }
+  .admin-edit-btn:hover { border-color: var(--accent); color: var(--accent); }
+  .admin-edit-btn svg { width: 14px; height: 14px; }
+  body.admin-mode .admin-edit-btn { display: flex; }
+  body.admin-mode .lesson-check-zone { display: none; }
+  body.admin-mode .module-card.locked { opacity: 1; }
+  body.admin-mode .module-card.locked:hover { transform: translateY(-1px); border-color: var(--accent); }
+
+  .status-draft { background: #FBBF2422; color:var(--warning); }
+  .status-published { background: var(--accent-dim); color: var(--accent); }
+
+  /* ─── Responsive ─── */
+  @media (max-width: 1100px) {
+    .right-panel { width: 300px; }
+  }
+  @media (max-width: 900px) {
+    .sidebar { display: none; }
+    .content-wrap { margin-left: 0; flex-direction: column; }
+    .main { max-width: 100%; padding: 24px 18px; }
+    .right-panel { width: 100%; padding: 0 18px 24px; flex-direction: row; flex-wrap: wrap; gap: 12px; }
+    .calendar-widget, .students-widget { flex: 1; min-width: 280px; }
+    .view-lesson { margin-left: 0; padding: 24px 18px; }
+  }
+</style>
+</head>
+<body>
+
+<!-- Login Screen -->
+<div id="login-screen" class="modal-overlay modal-overlay--login">
+  <div style="width:100%; max-width:400px; padding:0 24px;">
+    <!-- Logo -->
+    <div style="text-align:center; margin-bottom:40px;">
+      <div style="font-family:'Fraunces',serif; font-size:32px; font-weight:700;">studio<span style="color:var(--accent);">.</span></div>
+      <div style="font-size:13px; color:var(--text-dim); margin-top:6px; text-transform:uppercase; letter-spacing:1px;">веб-дизайн</div>
+    </div>
+
+    <!-- Login Card -->
+    <div style="background:var(--surface); border:1px solid var(--border); border-radius:16px; padding:32px;">
+      <div style="font-family:'Fraunces',serif; font-size:22px; font-weight:600; text-align:center; margin-bottom:6px;">Вход на платформу</div>
+      <div style="font-size:13px; color:var(--text-dim); text-align:center; margin-bottom:28px;">Введите данные для входа в личный кабинет</div>
+
+      <div style="margin-bottom:16px;">
+        <label style="font-size:13px; color:var(--text-dim); display:block; margin-bottom:6px;">Email</label>
+        <input id="login-email" type="email" placeholder="your@email.com" class="input-focus">
+      </div>
+
+      <div style="margin-bottom:8px;">
+        <label style="font-size:13px; color:var(--text-dim); display:block; margin-bottom:6px;">Пароль</label>
+        <input id="login-pass" type="password" placeholder="••••••••" onkeydown="if(event.key==='Enter')doLogin()" class="input-focus">
+      </div>
+
+      <div style="text-align:right; margin-bottom:24px;">
+        <a onclick="showToast('Ссылка для восстановления отправлена на почту')" style="font-size:12px; color:var(--accent); cursor:pointer; text-decoration:none;">Забыли пароль?</a>
+      </div>
+
+      <button onclick="doLogin()" style="width:100%; padding:12px; background:var(--accent); color:var(--bg); border:none; border-radius:10px; font-family:'Outfit',sans-serif; font-size:15px; font-weight:600; cursor:pointer; transition:opacity 0.15s;" onmouseover="this.style.opacity='0.9'" onmouseout="this.style.opacity='1'">Войти</button>
+    </div>
+
+    <div style="text-align:center; margin-top:20px; font-size:12px; color:var(--text-dim);">
+      Нет аккаунта? Обратитесь к администратору курса.
+    </div>
+  </div>
+</div>
+
+<!-- Sidebar -->
+<nav class="sidebar">
+  <div class="logo">studio<span>.</span></div>
+  <div class="logo-sub">веб-дизайн</div>
+
+  <div id="nav-items"></div>
+
+  <div class="sidebar-bottom">
+    <div class="user-card" style="justify-content:space-between;">
+      <div style="display:flex; align-items:center; gap:10px;">
+        <div class="user-avatar">У</div>
+        <div>
+          <div class="user-name">Ученик</div>
+          <div class="user-role">Группа 1</div>
+        </div>
+      </div>
+      <div onclick="showLogoutModal()" style="width:32px; height:32px; border-radius:8px; display:flex; align-items:center; justify-content:center; cursor:pointer; transition:background 0.15s; color:var(--text-dim);" onmouseover="this.style.background='var(--surface-2)'; this.style.color='#FF4A6B'" onmouseout="this.style.background='none'; this.style.color='var(--text-dim)'">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><polyline points="16 17 21 12 16 7"/><line x1="21" y1="12" x2="9" y2="12"/></svg>
+      </div>
+    </div>
+  </div>
+</nav>
+
+<!-- Content -->
+<div class="content-wrap" id="content-wrap">
+
+  <!-- Main Column -->
+  <div class="main" id="page-courses">
+    <div class="page-header" style="display:flex; align-items:flex-start; justify-content:space-between;">
+      <div>
+        <h1>Веб-дизайн с нуля</h1>
+        <p>8 модулей · 42 урока · 16 практик</p>
+      </div>
+      <button class="search-btn" onclick="openSearch()">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><path d="M21 21l-4.35-4.35"/></svg>
+        Поиск
+        <kbd>⌘K</kbd>
+      </button>
+    </div>
+
+    <div class="progress-section">
+      <div class="progress-info">
+        <div class="label">Пройдено</div>
+        <div class="value">35%</div>
+      </div>
+      <div class="progress-bar-wrap">
+        <div class="progress-bar-bg"><div class="progress-bar-fill"></div></div>
+        <div class="progress-text">14 из 42 материалов завершено</div>
+        <div class="module-pills" id="module-pills"></div>
+      </div>
+    </div>
+
+    <div class="modules-grid">
+
+      <!-- Module 1 -->
+      <div class="module-card done open" onclick="toggleModule(this)">
+        <div class="module-header">
+          <div class="module-left">
+            <div class="module-num">1</div>
+            <div>
+              <div class="module-title">Введение в веб-дизайн</div>
+              <div class="module-meta">5 уроков · 2 практики</div>
+            </div>
+          </div>
+          <div class="module-status status-done">Пройден</div>
+        </div>
+        <div class="module-lessons">
+          <div class="lesson-row" onclick="event.stopPropagation(); openLesson('Что такое веб-дизайн')">
+            <div class="lesson-check-zone" onclick="event.stopPropagation(); toggleCheck(this.querySelector('.lesson-check'))"><div class="lesson-check checked">✓</div></div>
+            <span>Что такое веб-дизайн и зачем он нужен</span>
+            <span class="lesson-type type-video">видео</span>
+            
+          </div>
+          <div class="lesson-row" onclick="event.stopPropagation(); openLesson('Обзор инструментов')">
+            <div class="lesson-check-zone" onclick="event.stopPropagation(); toggleCheck(this.querySelector('.lesson-check'))"><div class="lesson-check checked">✓</div></div>
+            <span>Обзор инструментов: Figma, Tilda, Readymag</span>
+            <span class="lesson-type type-video">видео</span>
+            
+          </div>
+          <div class="lesson-row" onclick="event.stopPropagation(); openLesson('Основы UI/UX')">
+            <div class="lesson-check-zone" onclick="event.stopPropagation(); toggleCheck(this.querySelector('.lesson-check'))"><div class="lesson-check checked">✓</div></div>
+            <span>Основы UI/UX мышления</span>
+            <span class="lesson-type type-video">видео</span>
+            
+          </div>
+          <div class="lesson-row" onclick="event.stopPropagation(); openLesson('Анализ референсов')">
+            <div class="lesson-check-zone" onclick="event.stopPropagation(); toggleCheck(this.querySelector('.lesson-check'))"><div class="lesson-check checked">✓</div></div>
+            <span>Практика: Анализ референсов</span>
+            <span class="lesson-type type-practice">практика</span>
+            
+          </div>
+          <div class="lesson-row" onclick="event.stopPropagation(); openLesson('Тест модуль 1')">
+            <div class="lesson-check-zone" onclick="event.stopPropagation(); toggleCheck(this.querySelector('.lesson-check'))"><div class="lesson-check checked">✓</div></div>
+            <span>Тест по модулю</span>
+            <span class="lesson-type type-quiz">тест</span>
+            
+          </div>
+        </div>
+      </div>
+
+      <!-- Module 2 -->
+      <div class="module-card active" onclick="toggleModule(this)">
+        <div class="module-header">
+          <div class="module-left">
+            <div class="module-num">2</div>
+            <div>
+              <div class="module-title">Композиция и сетки</div>
+              <div class="module-meta">6 уроков · 2 практики</div>
+            </div>
+          </div>
+          <div class="module-status status-current">Текущий</div>
+        </div>
+        <div class="module-lessons">
+          <div class="lesson-row" onclick="event.stopPropagation(); openLesson('Модульные сетки')">
+            <div class="lesson-check-zone" onclick="event.stopPropagation(); toggleCheck(this.querySelector('.lesson-check'))"><div class="lesson-check checked">✓</div></div>
+            <span>Модульные сетки в дизайне</span>
+            <span class="lesson-type type-video">видео</span>
+            
+          </div>
+          <div class="lesson-row" onclick="event.stopPropagation(); openLesson('Правила композиции')">
+            <div class="lesson-check-zone" onclick="event.stopPropagation(); toggleCheck(this.querySelector('.lesson-check'))"><div class="lesson-check checked">✓</div></div>
+            <span>Правила композиции</span>
+            <span class="lesson-type type-video">видео</span>
+            
+          </div>
+          <div class="lesson-row" onclick="event.stopPropagation(); openLesson('Визуальная иерархия')">
+            <div class="lesson-check-zone" onclick="event.stopPropagation(); toggleCheck(this.querySelector('.lesson-check'))"><div class="lesson-check"></div></div>
+            <span>Визуальная иерархия</span>
+            <span class="lesson-type type-video">видео</span>
+            
+          </div>
+          <div class="lesson-row" onclick="event.stopPropagation(); openLesson('Практика: лендинг')">
+            <div class="lesson-check-zone" onclick="event.stopPropagation(); toggleCheck(this.querySelector('.lesson-check'))"><div class="lesson-check"></div></div>
+            <span>Практика: Сетка для лендинга</span>
+            <span class="lesson-type type-practice">практика</span>
+            
+          </div>
+        </div>
+      </div>
+
+      <!-- Module 3 -->
+      <div class="module-card locked" onclick="toggleModule(this)">
+        <div class="module-header">
+          <div class="module-left">
+            <div class="module-num"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg></div>
+            <div><div class="module-title">Типографика</div><div class="module-meta">5 уроков · 2 практики</div></div>
+          </div>
+          <div class="module-status status-locked">Откроется позже</div>
+        </div>
+      </div>
+
+      <!-- Module 4 -->
+      <div class="module-card locked" onclick="toggleModule(this)">
+        <div class="module-header">
+          <div class="module-left">
+            <div class="module-num"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg></div>
+            <div><div class="module-title">Цвет и стилистика</div><div class="module-meta">6 уроков · 2 практики</div></div>
+          </div>
+          <div class="module-status status-locked">Откроется позже</div>
+        </div>
+      </div>
+
+      <!-- Module 5 -->
+      <div class="module-card locked" onclick="toggleModule(this)">
+        <div class="module-header">
+          <div class="module-left">
+            <div class="module-num"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg></div>
+            <div><div class="module-title">Figma: от макета к прототипу</div><div class="module-meta">8 уроков · 3 практики</div></div>
+          </div>
+          <div class="module-status status-locked">Откроется позже</div>
+        </div>
+      </div>
+
+      <!-- Module 6 -->
+      <div class="module-card locked" onclick="toggleModule(this)">
+        <div class="module-header">
+          <div class="module-left">
+            <div class="module-num"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg></div>
+            <div><div class="module-title">Адаптивный дизайн</div><div class="module-meta">5 уроков · 2 практики</div></div>
+          </div>
+          <div class="module-status status-locked">Откроется позже</div>
+        </div>
+      </div>
+
+      <!-- Module 7 -->
+      <div class="module-card locked" onclick="toggleModule(this)">
+        <div class="module-header">
+          <div class="module-left">
+            <div class="module-num"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg></div>
+            <div><div class="module-title">Портфолио и презентация</div><div class="module-meta">4 урока · 1 практика</div></div>
+          </div>
+          <div class="module-status status-locked">Откроется позже</div>
+        </div>
+      </div>
+
+      <!-- Module 8 -->
+      <div class="module-card locked" onclick="toggleModule(this)">
+        <div class="module-header">
+          <div class="module-left">
+            <div class="module-num"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg></div>
+            <div><div class="module-title">Финальный проект</div><div class="module-meta">3 урока · 2 практики</div></div>
+          </div>
+          <div class="module-status status-locked">Откроется позже</div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- Right Panel -->
+  <aside class="right-panel" id="right-panel">
+
+    <!-- Calendar Widget -->
+    <div class="calendar-widget" id="calendar-section">
+      <div class="cal-head">
+        <h3 id="cal-month-title">Март 2026</h3>
+        <div class="cal-nav">
+          <button onclick="changeMonth(-1)">‹</button>
+          <button onclick="changeMonth(1)">›</button>
+        </div>
+      </div>
+      <div class="cal-grid" id="cal-grid"></div>
+      <div class="day-events" id="day-events">
+        <div class="day-events-title" id="day-events-title">Сегодня</div>
+        <div id="events-list"></div>
+      </div>
+    </div>
+
+    <!-- Students Widget -->
+    <div class="students-widget">
+      <h3>Рейтинг · Группа 1</h3>
+      <div id="students-list"></div>
+    </div>
+
+  </aside>
+
+</div>
+
+<!-- Lesson View -->
+<div class="view-lesson" id="page-lesson">
+  <div class="back-btn" onclick="closelesson()">
+    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M19 12H5"/><path d="M12 19l-7-7 7-7"/></svg>
+    Назад к урокам
+  </div>
+  <!-- Real video (YouTube) -->
+  <div class="video-embed" id="video-embed" style="display:none; width:100%; aspect-ratio:16/9; border-radius:var(--radius); overflow:hidden; margin-bottom:24px; border:1px solid var(--border);">
+    <iframe id="yt-frame" width="100%" height="100%" src="" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen style="display:block;"></iframe>
+  </div>
+  <!-- Fallback placeholder -->
+  <div class="video-placeholder" id="video-placeholder">
+    <div class="play-btn">
+      <svg viewBox="0 0 24 24"><polygon points="5,3 19,12 5,21"/></svg>
+    </div>
+  </div>
+  <div class="lesson-content">
+    <h2 id="lesson-title">Модульные сетки в дизайне</h2>
+    <div class="meta" id="lesson-meta">
+      <span>Модуль 2 · Урок 1 · Видеоурок</span>
+    </div>
+    <div class="description" id="lesson-desc">
+      В этом уроке мы разберём, как строить модульные сетки для веб-проектов,
+      какие стандарты использовать и почему сетка — это основа любого качественного макета.
+      Вы научитесь создавать 12-колоночную сетку в Figma и применять её на практике.
+    </div>
+    <div class="lesson-nav">
+      <button>← Предыдущий урок</button>
+      <button class="primary">Следующий урок →</button>
+    </div>
+  </div>
+</div>
+
+<script>
+  // ─── Calendar ───
+  const MONTHS_RU = ['Январь','Февраль','Март','Апрель','Май','Июнь','Июль','Август','Сентябрь','Октябрь','Ноябрь','Декабрь'];
+  const WEEKDAYS_SHORT = ['Пн','Вт','Ср','Чт','Пт','Сб','Вс'];
+
+  const schedule = {
+    // Неделя 1: 2–8 марта
+    '2026-03-02': [
+      { name: 'Модуль 2: Визуальная иерархия', type: 'video', time: '10:00', meta: '📹 Видеоурок' },
+      { name: 'Практика: Сетка для лендинга', type: 'practice', time: '10:00', meta: '✏️ Практика' }
+    ],
+    '2026-03-07': [
+      { name: 'Субботник: Разбор домашек', type: 'subbotnik', time: '12:00', meta: '🧹 Субботник · раз в 2 недели' }
+    ],
+    '2026-03-08': [
+      { name: 'Выходной на курсе', type: 'rest', time: '—', meta: '😴 Отдыхаем!' }
+    ],
+
+    // Неделя 2: 9–15 марта
+    '2026-03-09': [
+      { name: 'Модуль 3: Введение в типографику', type: 'video', time: '10:00', meta: '📹 Видеоурок' },
+      { name: 'Модуль 3: Шрифтовые пары', type: 'video', time: '10:00', meta: '📹 Видеоурок' },
+      { name: 'Практика: Выбор шрифтов', type: 'practice', time: '10:00', meta: '✏️ Практика' }
+    ],
+    '2026-03-10': [
+      { name: 'Эфир: Как дизайнеру искать клиентов', type: 'stream', time: '19:00', meta: '🔴 Прямой эфир' }
+    ],
+    '2026-03-15': [
+      { name: 'Выходной на курсе', type: 'rest', time: '—', meta: '😴 Отдыхаем!' }
+    ],
+
+    // Неделя 3: 16–22 марта
+    '2026-03-16': [
+      { name: 'Модуль 3: Размеры и масштаб текста', type: 'video', time: '10:00', meta: '📹 Видеоурок' },
+      { name: 'Модуль 3: Иерархия в тексте', type: 'video', time: '10:00', meta: '📹 Видеоурок' },
+      { name: 'Практика: Типографика лендинга', type: 'practice', time: '10:00', meta: '✏️ Практика' }
+    ],
+    '2026-03-21': [
+      { name: 'Субботник: Разбор типографики', type: 'subbotnik', time: '12:00', meta: '🧹 Субботник · раз в 2 недели' }
+    ],
+    '2026-03-22': [
+      { name: 'Выходной на курсе', type: 'rest', time: '—', meta: '😴 Отдыхаем!' }
+    ],
+
+    // Неделя 4: 23–29 марта
+    '2026-03-23': [
+      { name: 'Модуль 4: Основы цветоведения', type: 'video', time: '10:00', meta: '📹 Видеоурок' },
+      { name: 'Модуль 4: Цветовые палитры', type: 'video', time: '10:00', meta: '📹 Видеоурок' },
+      { name: 'Практика: Мудборд', type: 'practice', time: '10:00', meta: '✏️ Практика' }
+    ],
+    '2026-03-26': [
+      { name: 'Эфир: Тренды веб-дизайна 2026', type: 'stream', time: '19:00', meta: '🔴 Прямой эфир' }
+    ],
+    '2026-03-29': [
+      { name: 'Выходной на курсе', type: 'rest', time: '—', meta: '😴 Отдыхаем!' }
+    ],
+
+    // Неделя 5: 30 марта
+    '2026-03-30': [
+      { name: 'Модуль 4: Стиль и настроение', type: 'video', time: '10:00', meta: '📹 Видеоурок' },
+      { name: 'Практика: Стилистика проекта', type: 'practice', time: '10:00', meta: '✏️ Практика' }
+    ]
+  };
+
+  let currentYear = 2026, currentMonth = 2, selectedDate = null;
+
+  function pad(n) { return n < 10 ? '0' + n : '' + n; }
+  function dateKey(y, m, d) { return `${y}-${pad(m+1)}-${pad(d)}`; }
+
+  function renderCalendar() {
+    const grid = document.getElementById('cal-grid');
+    grid.innerHTML = '';
+    document.getElementById('cal-month-title').textContent = MONTHS_RU[currentMonth] + ' ' + currentYear;
+
+    WEEKDAYS_SHORT.forEach(d => {
+      const el = document.createElement('div');
+      el.className = 'cal-weekday';
+      el.textContent = d;
+      grid.appendChild(el);
+    });
+
+    const firstDay = new Date(currentYear, currentMonth, 1);
+    let startWd = firstDay.getDay();
+    startWd = startWd === 0 ? 6 : startWd - 1;
+    const dim = new Date(currentYear, currentMonth + 1, 0).getDate();
+    const dimPrev = new Date(currentYear, currentMonth, 0).getDate();
+    const today = new Date();
+    const todayKey = dateKey(today.getFullYear(), today.getMonth(), today.getDate());
+
+    for (let i = startWd - 1; i >= 0; i--) {
+      const el = document.createElement('div');
+      el.className = 'cal-day other-month';
+      el.textContent = dimPrev - i;
+      grid.appendChild(el);
+    }
+    for (let d = 1; d <= dim; d++) {
+      const el = document.createElement('div');
+      const key = dateKey(currentYear, currentMonth, d);
+      const dayDate = new Date(currentYear, currentMonth, d);
+      const isSunday = dayDate.getDay() === 0;
+      let cls = 'cal-day';
+      if (key === todayKey) cls += ' today';
+      if (schedule[key]) cls += ' has-event';
+      if (selectedDate === key) cls += ' selected';
+      if (isSunday) cls += ' sunday';
+      el.className = cls;
+      el.textContent = d;
+      el.onclick = () => selectDay(key, d);
+      grid.appendChild(el);
+    }
+    const total = startWd + dim;
+    const rem = total % 7 === 0 ? 0 : 7 - (total % 7);
+    for (let i = 1; i <= rem; i++) {
+      const el = document.createElement('div');
+      el.className = 'cal-day other-month';
+      el.textContent = i;
+      grid.appendChild(el);
+    }
+    if (!selectedDate) renderEvents(todayKey, 'Сегодня');
+  }
+
+  function selectDay(key, day) {
+    selectedDate = key;
+    renderCalendar();
+    const today = new Date();
+    const todayKey = dateKey(today.getFullYear(), today.getMonth(), today.getDate());
+    renderEvents(key, key === todayKey ? 'Сегодня' : `${day} ${MONTHS_RU[currentMonth]}`);
+  }
+
+  function renderEvents(key, label) {
+    document.getElementById('day-events-title').textContent = label;
+    const list = document.getElementById('events-list');
+    const events = schedule[key];
+
+    let html = '';
+
+    // Day events
+    if (!events || !events.length) {
+      html += '<div class="no-events">Нет материалов на этот день</div>';
+    } else {
+      html += events.map(ev => {
+        const dot = getDotClass(ev.type);
+        return `<div class="event-card" onclick="openLesson('${ev.name}')">
+          <div class="event-dot ${dot}"></div>
+          <div class="event-info"><div class="event-name">${ev.name}</div><div class="event-meta">${ev.meta}</div></div>
+          <div class="event-time">${ev.time}</div>
+        </div>`;
+      }).join('');
+    }
+
+    // Week overview
+    const weekEvents = getWeekEvents(key);
+    if (weekEvents.length > 0) {
+      html += `<div class="week-events-section">
+        <div class="week-events-label">На этой неделе</div>`;
+      html += weekEvents.map(we => {
+        const dot = getDotClass(we.type);
+        return `<div class="week-event-card">
+          <div class="week-event-day">${we.dayLabel}</div>
+          <div class="event-dot ${dot}"></div>
+          <div class="event-info"><div class="event-name">${we.name}</div></div>
+          <div class="event-time">${we.time}</div>
+        </div>`;
+      }).join('');
+      html += '</div>';
+    }
+
+    list.innerHTML = html;
+  }
+
+  function getDotClass(type) {
+    const map = { video: 'dot-video', practice: 'dot-practice', deadline: 'dot-deadline', stream: 'dot-stream', subbotnik: 'dot-subbotnik', rest: 'dot-rest' };
+    return map[type] || 'dot-video';
+  }
+
+  const WEEKDAYS_FULL = ['Вс','Пн','Вт','Ср','Чт','Пт','Сб'];
+
+  function getWeekEvents(selectedKey) {
+    // Find Monday of the week containing selectedKey
+    const parts = selectedKey.split('-');
+    const d = new Date(+parts[0], +parts[1] - 1, +parts[2]);
+    const dayOfWeek = d.getDay(); // 0=Sun
+    const mondayOffset = dayOfWeek === 0 ? -6 : 1 - dayOfWeek;
+    const monday = new Date(d);
+    monday.setDate(monday.getDate() + mondayOffset);
+
+    const result = [];
+    for (let i = 0; i < 7; i++) {
+      const cur = new Date(monday);
+      cur.setDate(monday.getDate() + i);
+      const key = dateKey(cur.getFullYear(), cur.getMonth(), cur.getDate());
+      if (key === selectedKey) continue; // skip selected day (already shown above)
+      const evs = schedule[key];
+      if (!evs) continue;
+      const dayLabel = WEEKDAYS_FULL[cur.getDay()];
+      evs.forEach(ev => {
+        result.push({ ...ev, dayLabel });
+      });
+    }
+    return result;
+  }
+
+  function changeMonth(dir) {
+    currentMonth += dir;
+    if (currentMonth > 11) { currentMonth = 0; currentYear++; }
+    if (currentMonth < 0) { currentMonth = 11; currentYear--; }
+    selectedDate = null;
+    renderCalendar();
+  }
+
+  function scrollToCalendar() {
+    document.getElementById('calendar-section').scrollIntoView({ behavior: 'smooth' });
+  }
+
+  // ─── Students ───
+  const TOTAL_PRACTICES = 16; // всего практик на потоке
+
+  const students = [
+    { name: 'Новикова Екатерина', tg: '@katenovik', accepted: 15, onReview: 1, practices: [
+      {n:1,name:'Анализ референсов',status:'accepted',sent:'18 фев',accepted:'19 фев'},{n:2,name:'Сетка для лендинга',status:'accepted',sent:'20 фев',accepted:'21 фев'},{n:3,name:'Выбор шрифтов',status:'accepted',sent:'25 фев',accepted:'26 фев'},{n:4,name:'Типографика лендинга',status:'accepted',sent:'27 фев',accepted:'28 фев'},{n:5,name:'Мудборд',status:'accepted',sent:'2 мар',accepted:'3 мар'},{n:6,name:'Стилистика проекта',status:'accepted',sent:'4 мар',accepted:'5 мар'},{n:7,name:'UI-кит',status:'accepted',sent:'5 мар',accepted:'6 мар'},{n:8,name:'Адаптив лендинга',status:'accepted',sent:'6 мар',accepted:'6 мар'},{n:9,name:'Кейс в портфолио',status:'accepted',sent:'7 мар',accepted:'7 мар'},{n:10,name:'Финальный проект',status:'accepted',sent:'8 мар',accepted:'9 мар'},{n:11,name:'Прототип в Figma',status:'accepted',sent:'10 мар',accepted:'11 мар'},{n:12,name:'Адаптив мобильного',status:'accepted',sent:'12 мар',accepted:'13 мар'},{n:13,name:'Брендинг проекта',status:'accepted',sent:'14 мар',accepted:'15 мар'},{n:14,name:'Презентация кейса',status:'accepted',sent:'16 мар',accepted:'17 мар'},{n:15,name:'Итоговый макет',status:'accepted',sent:'18 мар',accepted:'19 мар'},{n:16,name:'Защита проекта',status:'review',sent:'6 мар',accepted:'—'}
+    ]},
+    { name: 'Рахматуллина Рузана', tg: '@ruramires', accepted: 14, onReview: 0, practices: [
+      {n:1,name:'Анализ референсов',status:'accepted',sent:'19 фев',accepted:'20 фев'},{n:2,name:'Сетка для лендинга',status:'accepted',sent:'21 фев',accepted:'22 фев'},{n:3,name:'Выбор шрифтов',status:'accepted',sent:'25 фев',accepted:'26 фев'},{n:4,name:'Типографика лендинга',status:'accepted',sent:'28 фев',accepted:'1 мар'},{n:5,name:'Мудборд',status:'accepted',sent:'3 мар',accepted:'4 мар'},{n:6,name:'Стилистика проекта',status:'accepted',sent:'4 мар',accepted:'5 мар'},{n:7,name:'UI-кит',status:'accepted',sent:'5 мар',accepted:'5 мар'},{n:8,name:'Адаптив лендинга',status:'accepted',sent:'6 мар',accepted:'6 мар'},{n:9,name:'Кейс в портфолио',status:'accepted',sent:'7 мар',accepted:'7 мар'},{n:10,name:'Финальный проект',status:'accepted',sent:'8 мар',accepted:'9 мар'},{n:11,name:'Прототип в Figma',status:'accepted',sent:'10 мар',accepted:'11 мар'},{n:12,name:'Адаптив мобильного',status:'accepted',sent:'12 мар',accepted:'13 мар'},{n:13,name:'Брендинг проекта',status:'accepted',sent:'14 мар',accepted:'15 мар'},{n:14,name:'Презентация кейса',status:'accepted',sent:'16 мар',accepted:'17 мар'}
+    ]},
+    { name: 'Васильева Олеся', tg: '@olesya.v', accepted: 13, onReview: 2, practices: [
+      {n:1,name:'Анализ референсов',status:'accepted',sent:'19 фев',accepted:'20 фев'},{n:2,name:'Сетка для лендинга',status:'accepted',sent:'22 фев',accepted:'23 фев'},{n:3,name:'Выбор шрифтов',status:'accepted',sent:'26 фев',accepted:'27 фев'},{n:4,name:'Типографика лендинга',status:'accepted',sent:'1 мар',accepted:'2 мар'},{n:5,name:'Мудборд',status:'accepted',sent:'3 мар',accepted:'4 мар'},{n:6,name:'Стилистика проекта',status:'accepted',sent:'4 мар',accepted:'5 мар'},{n:7,name:'UI-кит',status:'accepted',sent:'5 мар',accepted:'6 мар'},{n:8,name:'Адаптив лендинга',status:'accepted',sent:'6 мар',accepted:'6 мар'},{n:9,name:'Кейс в портфолио',status:'accepted',sent:'7 мар',accepted:'7 мар'},{n:10,name:'Финальный проект',status:'accepted',sent:'8 мар',accepted:'9 мар'},{n:11,name:'Прототип в Figma',status:'accepted',sent:'10 мар',accepted:'11 мар'},{n:12,name:'Адаптив мобильного',status:'accepted',sent:'12 мар',accepted:'13 мар'},{n:13,name:'Брендинг проекта',status:'accepted',sent:'14 мар',accepted:'15 мар'},{n:14,name:'Презентация кейса',status:'review',sent:'5 мар',accepted:'—'},{n:15,name:'Итоговый макет',status:'review',sent:'6 мар',accepted:'—'}
+    ]},
+    { name: 'Петрова Алина', tg: '@alinapetrova', accepted: 12, onReview: 1, practices: [
+      {n:1,name:'Анализ референсов',status:'accepted',sent:'20 фев',accepted:'21 фев'},{n:2,name:'Сетка для лендинга',status:'accepted',sent:'23 фев',accepted:'24 фев'},{n:3,name:'Выбор шрифтов',status:'accepted',sent:'27 фев',accepted:'28 фев'},{n:4,name:'Типографика лендинга',status:'accepted',sent:'2 мар',accepted:'3 мар'},{n:5,name:'Мудборд',status:'accepted',sent:'4 мар',accepted:'5 мар'},{n:6,name:'Стилистика проекта',status:'accepted',sent:'5 мар',accepted:'5 мар'},{n:7,name:'UI-кит',status:'accepted',sent:'6 мар',accepted:'6 мар'},{n:8,name:'Адаптив лендинга',status:'accepted',sent:'7 мар',accepted:'7 мар'},{n:9,name:'Кейс в портфолио',status:'accepted',sent:'8 мар',accepted:'9 мар'},{n:10,name:'Финальный проект',status:'accepted',sent:'9 мар',accepted:'10 мар'},{n:11,name:'Прототип в Figma',status:'accepted',sent:'11 мар',accepted:'12 мар'},{n:12,name:'Адаптив мобильного',status:'accepted',sent:'13 мар',accepted:'14 мар'},{n:13,name:'Брендинг проекта',status:'review',sent:'6 мар',accepted:'—'}
+    ]},
+    { name: 'Иванова Мария', tg: '@m.ivanova', accepted: 10, onReview: 3, practices: [
+      {n:1,name:'Анализ референсов',status:'accepted',sent:'21 фев',accepted:'22 фев'},{n:2,name:'Сетка для лендинга',status:'accepted',sent:'24 фев',accepted:'25 фев'},{n:3,name:'Выбор шрифтов',status:'accepted',sent:'28 фев',accepted:'1 мар'},{n:4,name:'Типографика лендинга',status:'accepted',sent:'3 мар',accepted:'4 мар'},{n:5,name:'Мудборд',status:'accepted',sent:'5 мар',accepted:'5 мар'},{n:6,name:'Стилистика проекта',status:'accepted',sent:'6 мар',accepted:'6 мар'},{n:7,name:'UI-кит',status:'accepted',sent:'7 мар',accepted:'7 мар'},{n:8,name:'Адаптив лендинга',status:'accepted',sent:'8 мар',accepted:'9 мар'},{n:9,name:'Кейс в портфолио',status:'accepted',sent:'9 мар',accepted:'10 мар'},{n:10,name:'Финальный проект',status:'accepted',sent:'10 мар',accepted:'11 мар'},{n:11,name:'Прототип в Figma',status:'review',sent:'5 мар',accepted:'—'},{n:12,name:'Адаптив мобильного',status:'review',sent:'5 мар',accepted:'—'},{n:13,name:'Брендинг проекта',status:'review',sent:'6 мар',accepted:'—'}
+    ]},
+    { name: 'Сорокина Полина', tg: '@p.sorokina', accepted: 9, onReview: 1, practices: [{n:1,name:'Анализ референсов',status:'accepted',sent:'22 фев',accepted:'23 фев'},{n:2,name:'Сетка для лендинга',status:'accepted',sent:'25 фев',accepted:'26 фев'},{n:3,name:'Выбор шрифтов',status:'accepted',sent:'1 мар',accepted:'2 мар'},{n:4,name:'Типографика лендинга',status:'accepted',sent:'4 мар',accepted:'5 мар'},{n:5,name:'Мудборд',status:'accepted',sent:'5 мар',accepted:'6 мар'},{n:6,name:'Стилистика проекта',status:'accepted',sent:'6 мар',accepted:'6 мар'},{n:7,name:'UI-кит',status:'accepted',sent:'7 мар',accepted:'7 мар'},{n:8,name:'Адаптив лендинга',status:'accepted',sent:'8 мар',accepted:'9 мар'},{n:9,name:'Кейс в портфолио',status:'accepted',sent:'9 мар',accepted:'10 мар'},{n:10,name:'Финальный проект',status:'review',sent:'6 мар',accepted:'—'}]},
+    { name: 'Смирнова Дарья', tg: '@dashsmir', accepted: 8, onReview: 2, practices: [{n:1,name:'Анализ референсов',status:'accepted',sent:'23 фев',accepted:'24 фев'},{n:2,name:'Сетка для лендинга',status:'accepted',sent:'26 фев',accepted:'27 фев'},{n:3,name:'Выбор шрифтов',status:'accepted',sent:'2 мар',accepted:'3 мар'},{n:4,name:'Типографика лендинга',status:'accepted',sent:'5 мар',accepted:'5 мар'},{n:5,name:'Мудборд',status:'accepted',sent:'6 мар',accepted:'6 мар'},{n:6,name:'Стилистика проекта',status:'accepted',sent:'7 мар',accepted:'7 мар'},{n:7,name:'UI-кит',status:'accepted',sent:'8 мар',accepted:'9 мар'},{n:8,name:'Адаптив лендинга',status:'accepted',sent:'9 мар',accepted:'10 мар'},{n:9,name:'Кейс в портфолио',status:'review',sent:'5 мар',accepted:'—'},{n:10,name:'Финальный проект',status:'review',sent:'6 мар',accepted:'—'}]},
+    { name: 'Козлов Артём', tg: '@artem.kzl', accepted: 6, onReview: 1, practices: [{n:1,name:'Анализ референсов',status:'accepted',sent:'24 фев',accepted:'25 фев'},{n:2,name:'Сетка для лендинга',status:'accepted',sent:'28 фев',accepted:'1 мар'},{n:3,name:'Выбор шрифтов',status:'accepted',sent:'3 мар',accepted:'4 мар'},{n:4,name:'Типографика лендинга',status:'accepted',sent:'5 мар',accepted:'6 мар'},{n:5,name:'Мудборд',status:'accepted',sent:'6 мар',accepted:'6 мар'},{n:6,name:'Стилистика проекта',status:'accepted',sent:'7 мар',accepted:'7 мар'},{n:7,name:'UI-кит',status:'review',sent:'6 мар',accepted:'—'}]},
+    { name: 'Кузнецов Даниил', tg: '@dan.kuz', accepted: 4, onReview: 2, practices: [{n:1,name:'Анализ референсов',status:'accepted',sent:'25 фев',accepted:'26 фев'},{n:2,name:'Сетка для лендинга',status:'accepted',sent:'1 мар',accepted:'2 мар'},{n:3,name:'Выбор шрифтов',status:'accepted',sent:'4 мар',accepted:'5 мар'},{n:4,name:'Типографика лендинга',status:'accepted',sent:'6 мар',accepted:'6 мар'},{n:5,name:'Мудборд',status:'review',sent:'5 мар',accepted:'—'},{n:6,name:'Стилистика проекта',status:'review',sent:'6 мар',accepted:'—'}]},
+    { name: 'Фёдоров Никита', tg: '@nikfed', accepted: 2, onReview: 1, practices: [{n:1,name:'Анализ референсов',status:'accepted',sent:'28 фев',accepted:'1 мар'},{n:2,name:'Сетка для лендинга',status:'accepted',sent:'4 мар',accepted:'5 мар'},{n:3,name:'Выбор шрифтов',status:'review',sent:'6 мар',accepted:'—'}]},
+  ];
+
+  function renderStudents() {
+    const list = document.getElementById('students-list');
+    const medals = ['🥇', '🥈', '🥉'];
+
+    list.innerHTML = students.map((s, i) => {
+      const place = i + 1;
+      const isPodium = place <= 3;
+      const initials = s.name.split(' ').map(w => w[0]).join('');
+      const placeLabel = isPodium ? medals[i] : place;
+      const pct = Math.round((s.accepted / TOTAL_PRACTICES) * 100);
+      const rowStyle = isPodium ? 'background:var(--accent-dim); border-radius:10px; padding:10px 12px; margin:0 -12px 6px;' : '';
+
+      return `<div class="student-row" style="${rowStyle}">
+        <div style="min-width:24px; text-align:center; font-size:${isPodium ? '16px' : '13px'}; font-weight:600; color:var(--text-dim);">${placeLabel}</div>
+        <div class="student-ava" style="background:var(--accent)">${initials}</div>
+        <div class="student-info">
+          <div class="student-name-text">${s.name}</div>
+        </div>
+        <div class="student-progress">
+          <div class="student-bar"><div class="student-bar-fill" style="width:${pct}%;background:var(--accent)"></div></div>
+          <div class="student-pct" style="color:var(--accent)">${s.accepted}/${TOTAL_PRACTICES}</div>
+        </div>
+      </div>`;
+    }).join('');
+  }
+
+  // ─── Navigation ───
+  function toggleModule(card) { card.classList.toggle('open'); }
+
+  function toggleCheck(el) {
+    el.classList.toggle('checked');
+    const isChecked = el.classList.contains('checked');
+    el.textContent = isChecked ? '✓' : '';
+
+    // Toggle row dim style
+    const row = el.closest('.lesson-row');
+    if (row) row.classList.toggle('completed', isChecked);
+
+    updateProgress();
+    updateModuleStatuses();
+    saveCheckState();
+
+    if (isChecked) {
+      const typeBadge = row ? row.querySelector('.lesson-type') : null;
+      const typeText = typeBadge ? typeBadge.textContent.trim().toLowerCase() : 'материал';
+
+      const labels = {
+        'видео': 'Урок просмотрен',
+        'практика': 'Практика выполнена',
+        'тест': 'Тест пройден',
+        'воркшоп': 'Воркшоп пройден',
+      };
+      showToast(labels[typeText] || 'Отмечено');
+    }
+  }
+
+  const TOTAL_LESSONS = 42; // всего материалов на всём потоке
+
+  function updateProgress() {
+    const done = document.querySelectorAll('.lesson-check.checked');
+    const completed = done.length;
+    const pct = Math.round((completed / TOTAL_LESSONS) * 100);
+    document.querySelector('.progress-info .value').textContent = pct + '%';
+    document.querySelector('.progress-bar-fill').style.width = pct + '%';
+    document.querySelector('.progress-text').textContent = completed + ' из ' + TOTAL_LESSONS + ' материалов завершено';
+    renderModulePills();
+  }
+
+  function renderModulePills() {
+    const container = document.getElementById('module-pills');
+    const cards = document.querySelectorAll('.module-card');
+    let pills = '';
+
+    cards.forEach((card, i) => {
+      const num = i + 1;
+      const allChecks = card.querySelectorAll('.lesson-check');
+      const doneChecks = card.querySelectorAll('.lesson-check.checked');
+      const total = allChecks.length;
+      const finished = doneChecks.length;
+
+      // Skip modules with no lessons in DOM (locked)
+      if (total === 0) return;
+
+      // Skip modules with zero progress
+      if (finished === 0) return;
+
+      const pctModule = Math.round((finished / total) * 100);
+      const isComplete = finished === total;
+      const cls = isComplete ? 'complete' : 'active';
+
+      pills += `<div class="module-pill ${cls}">
+        <span class="module-pill-num">${num}</span>
+        <div class="module-pill-bar"><div class="module-pill-bar-fill" style="width:${pctModule}%"></div></div>
+        <span>${finished}/${total}</span>
+      </div>`;
+    });
+
+    container.innerHTML = pills;
+  }
+
+  const moduleCongratsText = {
+    1: 'Поздравляем с завершением модуля «Введение в веб-дизайн»! Ты сделала первый шаг в мир дизайна. Впереди ещё больше интересного!',
+    2: 'Модуль «Композиция и сетки» пройден! Теперь ты знаешь, как строить макеты. Так держать!',
+    3: 'Типографика покорена! Ты уже разбираешься в шрифтах лучше, чем большинство.',
+    4: 'Модуль «Цвет и стилистика» завершён! Твои макеты теперь будут яркими и стильными.',
+    5: 'Figma освоена! Ты умеешь делать прототипы. Это огромный навык!',
+    6: 'Адаптивный дизайн — готово! Теперь твои сайты выглядят круто на любом устройстве.',
+    7: 'Портфолио собрано! Ты готова показывать свои работы миру.',
+    8: 'ФИНАЛЬНЫЙ ПРОЕКТ ЗАВЕРШЁН! Ты прошла весь курс. Мы невероятно гордимся тобой!',
+  };
+  const completedModules = new Set();
+
+  function updateModuleStatuses() {
+    document.querySelectorAll('.module-card').forEach((card, idx) => {
+      const checks = card.querySelectorAll('.lesson-check');
+      if (checks.length === 0) return;
+      const checkedCount = card.querySelectorAll('.lesson-check.checked').length;
+      const statusEl = card.querySelector('.module-status');
+
+      if (checkedCount === checks.length) {
+        card.classList.add('done');
+        card.classList.remove('active');
+        statusEl.className = 'module-status status-done';
+        statusEl.textContent = 'Пройден';
+
+        // Show congrats popup once per module
+        const moduleNum = idx + 1;
+        if (!completedModules.has(moduleNum) && currentRole === 'student') {
+          completedModules.add(moduleNum);
+          showCongratsPopup(moduleNum);
+        }
+      } else if (checkedCount > 0) {
+        card.classList.remove('done');
+        card.classList.add('active');
+        statusEl.className = 'module-status status-current';
+        statusEl.textContent = 'В процессе';
+      } else {
+        card.classList.remove('done', 'active');
+        statusEl.className = 'module-status status-locked';
+        statusEl.textContent = 'Не начат';
+      }
+    });
+  }
+
+  function showCongratsPopup(moduleNum) {
+    const text = moduleCongratsText[moduleNum] || 'Поздравляем с завершением модуля!';
+    const mod = adminModules[moduleNum - 1];
+    const title = mod ? mod.title : 'Модуль ' + moduleNum;
+    document.getElementById('congrats-modal').innerHTML = `
+      <div style="background:var(--surface); border:1px solid var(--accent); border-radius:20px; padding:40px; max-width:420px; width:90%; text-align:center; box-shadow:0 24px 80px rgba(0,0,0,0.5); animation:checkPop 0.4s ease;">
+        <div style="font-size:64px; margin-bottom:16px;">🏅</div>
+        <div style="font-family:'Fraunces',serif; font-size:24px; font-weight:700; color:var(--accent);">Модуль пройден!</div>
+        <div style="font-size:15px; font-weight:500; margin-top:8px;">${title}</div>
+        <div style="font-size:14px; color:var(--text-dim); margin-top:14px; line-height:1.6;">${text}</div>
+        <button onclick="document.getElementById('congrats-modal').style.display='none'" style="margin-top:24px; padding:12px 32px; background:var(--accent); color:var(--bg); border:none; border-radius:10px; font-family:'Outfit',sans-serif; font-size:15px; font-weight:600; cursor:pointer;">Продолжить</button>
+      </div>`;
+    document.getElementById('congrats-modal').style.display = 'flex';
+  }
+
+  // ─── Toast ───
+  let toastTimer = null;
+  function showToast(text) {
+    const toast = document.getElementById('toast');
+    document.getElementById('toast-text').textContent = text;
+    toast.classList.add('show');
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(() => toast.classList.remove('show'), 2000);
+  }
+
+  // ─── Persistent Storage ───
+  function saveCheckState() {
+    const checks = document.querySelectorAll('.lesson-check');
+    const state = [];
+    checks.forEach(c => state.push(c.classList.contains('checked') ? 1 : 0));
+    try { window.localStorage && localStorage.setItem('lesson_checks', JSON.stringify(state)); } catch(e) {}
+  }
+
+  function loadCheckState() {
+    try {
+      const raw = window.localStorage && localStorage.getItem('lesson_checks');
+      if (!raw) return;
+      const state = JSON.parse(raw);
+      const checks = document.querySelectorAll('.lesson-check');
+      state.forEach((v, i) => {
+        if (checks[i] && v) {
+          checks[i].classList.add('checked');
+          checks[i].textContent = '✓';
+          const row = checks[i].closest('.lesson-row');
+          if (row) row.classList.add('completed');
+        }
+      });
+      updateProgress();
+      updateModuleStatuses();
+    } catch(e) {}
+  }
+
+  // ─── Navigation Helper ───
+  const ALL_PAGES = ['content-wrap','page-lesson','page-links','page-curators','page-challenge','page-settings','page-admin-content','page-curator-grades','page-roles'];
+  function hideAllPages() {
+    ALL_PAGES.forEach(id => {
+      const el = document.getElementById(id);
+      if (!el) return;
+      if (id === 'page-lesson') el.classList.remove('show');
+      else el.style.display = 'none';
+    });
+  }
+
+  function showPage(page) {
+    document.querySelectorAll('.nav-item').forEach(n => n.classList.remove('active'));
+    if (event && event.currentTarget) event.currentTarget.classList.add('active');
+
+    hideAllPages();
+
+    if (page === 'courses') {
+      document.getElementById('content-wrap').style.display = 'flex';
+    } else if (page === 'curators') {
+      document.getElementById('page-curators').style.display = 'block';
+      renderCurators();
+    } else if (page === 'challenge') {
+      document.getElementById('page-challenge').style.display = 'block';
+      renderChallengePage();
+    } else if (page === 'settings') {
+      document.getElementById('page-settings').style.display = 'block';
+    } else if (page === 'roles') {
+      document.getElementById('page-roles').style.display = 'block';
+      renderPlatformUsers();
+    } else if (page === 'admin-content') {
+      document.getElementById('page-admin-content').style.display = 'block';
+    } else if (page === 'curator-grades') {
+      document.getElementById('page-curator-grades').style.display = 'block';
+      renderCuratorGrades();
+    } else {
+      document.getElementById('content-wrap').style.display = 'flex';
+    }
+  }
+
+  function closeSubpage(page) {
+    document.getElementById('page-' + page).style.display = 'none';
+    document.getElementById('content-wrap').style.display = 'flex';
+    document.querySelectorAll('.nav-item').forEach(n => n.classList.remove('active'));
+    document.querySelector('.nav-item').classList.add('active');
+  }
+
+  // ─── Lesson & Practice content ───
+  const lessonVideos = {
+    'Что такое веб-дизайн': {
+      type: 'video',
+      yt: 'https://www.youtube.com/embed/3iVVM_DgWY4',
+      meta: 'Модуль 1 · Урок 1 · Видеоурок',
+      desc: 'В этом уроке вы узнаете, что такое веб-дизайн, чем он отличается от графического дизайна и почему это одна из самых востребованных профессий сегодня.'
+    },
+    'Модульные сетки': {
+      type: 'video',
+      yt: 'https://www.youtube.com/embed/YqRZJaOKNXQ',
+      meta: 'Модуль 2 · Урок 1 · Видеоурок',
+      desc: 'Разберём, как строить модульные сетки для веб-проектов, какие стандарты использовать и почему сетка — это основа любого качественного макета.'
+    },
+    'Анализ референсов': {
+      type: 'practice',
+      meta: 'Модуль 1 · Практика',
+      html: `
+        <div class="practice-body">
+          <h3>🎯 Цель практики</h3>
+          <p>Научиться анализировать чужие работы, подмечать удачные решения и собирать базу вдохновения. Это навык, который будет помогать тебе на протяжении всей карьеры в дизайне!</p>
+
+          <h3>📋 Что нужно сделать</h3>
+          <ul>
+            <li data-emoji="1️⃣">Открой <a href="https://www.awwwards.com" target="_blank">Awwwards</a>, <a href="https://dribbble.com" target="_blank">Dribbble</a> или <a href="https://www.behance.net" target="_blank">Behance</a> — выбери 5 сайтов, которые тебе визуально нравятся</li>
+            <li data-emoji="2️⃣">Для каждого сайта запиши: какая цветовая палитра, какие шрифты, как построена сетка, что цепляет внимание</li>
+            <li data-emoji="3️⃣">Сделай скриншоты и собери их в одну доску в Figma</li>
+            <li data-emoji="4️⃣">Под каждым скриншотом напиши 2-3 предложения: почему именно этот сайт? Что бы ты позаимствовала?</li>
+          </ul>
+
+          <div class="practice-link-card" onclick="openLesson('Что такое веб-дизайн')">
+            <div class="practice-link-icon">🎬</div>
+            <div class="practice-link-info">
+              <div class="practice-link-title">Что такое веб-дизайн и зачем он нужен</div>
+              <div class="practice-link-sub">Повтори урок, если нужно освежить основы</div>
+            </div>
+            <div class="practice-link-arrow">→</div>
+          </div>
+
+          <div class="practice-link-card" onclick="openLesson('Обзор инструментов')">
+            <div class="practice-link-icon">🛠</div>
+            <div class="practice-link-info">
+              <div class="practice-link-title">Обзор инструментов: Figma, Tilda, Readymag</div>
+              <div class="practice-link-sub">Здесь показано, как работать с Figma для сбора референсов</div>
+            </div>
+            <div class="practice-link-arrow">→</div>
+          </div>
+
+          <div class="practice-banner tip">
+            <p>💡 <strong>Совет:</strong> не выбирай сайты только из одной ниши — попробуй взять e-commerce, портфолио, медиа, SaaS и лендинг. Так анализ будет разнообразнее!</p>
+          </div>
+
+          <h3>📎 Формат сдачи</h3>
+          <p>Ссылка на Figma-файл с 5 скриншотами и подписями. Дедлайн — <strong>до конца недели</strong>. Скинь ссылку куратору в чат 💬</p>
+        </div>
+      `
+    },
+    'Практика: лендинг': {
+      type: 'practice',
+      meta: 'Модуль 2 · Практика',
+      html: `
+        <div class="practice-body">
+          <h3>🎯 Цель практики</h3>
+          <p>Применить знания о сетках и композиции на практике — построить реальный макет лендинга в Figma с правильной 12-колоночной сеткой.</p>
+
+          <h3>📋 Что нужно сделать</h3>
+          <ul>
+            <li data-emoji="1️⃣">Создай новый фрейм в Figma: Desktop 1440×900</li>
+            <li data-emoji="2️⃣">Настрой 12-колоночную сетку с отступами (margin 120px, gutter 20px)</li>
+            <li data-emoji="3️⃣">Размести блоки лендинга: hero-секция, преимущества, отзывы, CTA, футер</li>
+            <li data-emoji="4️⃣">Все элементы должны строго вписываться в сетку — никаких «на глаз» 😉</li>
+            <li data-emoji="5️⃣">Используй только прямоугольники и текст — без картинок, чистая структура</li>
+          </ul>
+
+          <div class="practice-link-card" onclick="openLesson('Модульные сетки')">
+            <div class="practice-link-icon">📐</div>
+            <div class="practice-link-info">
+              <div class="practice-link-title">Модульные сетки в дизайне</div>
+              <div class="practice-link-sub">Вернись к уроку, чтобы вспомнить настройки сетки</div>
+            </div>
+            <div class="practice-link-arrow">→</div>
+          </div>
+
+          <div class="practice-link-card" onclick="openLesson('Правила композиции')">
+            <div class="practice-link-icon">⚖️</div>
+            <div class="practice-link-info">
+              <div class="practice-link-title">Правила композиции</div>
+              <div class="practice-link-sub">Повтори принципы баланса и визуальной иерархии</div>
+            </div>
+            <div class="practice-link-arrow">→</div>
+          </div>
+
+          <div class="practice-banner tip">
+            <p>💡 <strong>Совет:</strong> начни с hero-секции — это самый важный экран. Сделай крупный заголовок, подзаголовок и кнопку CTA. Остальные блоки пойдут легче!</p>
+          </div>
+
+          <div class="practice-banner warning">
+            <p>⚠️ <strong>Частая ошибка:</strong> элементы «выпадают» из сетки на 5-10 пикселей. Включи Snap to Grid в Figma, чтобы всё было идеально.</p>
+          </div>
+
+          <h3>📎 Формат сдачи</h3>
+          <p>Ссылка на Figma с wireframe лендинга. Проверь, что доступ по ссылке открыт! Дедлайн — <strong>4 марта</strong> 🗓</p>
+        </div>
+      `
+    },
+    'Практика: Мудборд': {
+      type: 'practice',
+      meta: 'Модуль 4 · Практика',
+      html: `
+        <div class="practice-body">
+          <h3>🎯 Цель практики</h3>
+          <p>Создать мудборд — визуальную доску настроения для будущего проекта. Мудборд помогает определить стиль, цветовую палитру и общее ощущение от дизайна ещё до начала работы 🎨</p>
+
+          <h3>📋 Что нужно сделать</h3>
+          <ul>
+            <li data-emoji="1️⃣">Выбери тему проекта: кофейня, фитнес-студия, онлайн-школа или свой вариант</li>
+            <li data-emoji="2️⃣">Собери 10-15 изображений: фото, текстуры, UI-элементы, шрифты, цвета</li>
+            <li data-emoji="3️⃣">Размести всё на одной доске в Figma (фрейм 1920×1080)</li>
+            <li data-emoji="4️⃣">Добавь цветовую палитру: 1 основной, 1 акцентный, 2-3 нейтральных цвета</li>
+            <li data-emoji="5️⃣">Подбери 2 шрифта: один для заголовков, один для текста</li>
+          </ul>
+
+          <div class="practice-link-card" onclick="openLesson('Основы цветоведения')">
+            <div class="practice-link-icon">🌈</div>
+            <div class="practice-link-info">
+              <div class="practice-link-title">Основы цветоведения</div>
+              <div class="practice-link-sub">Урок про теорию цвета и как подбирать палитры</div>
+            </div>
+            <div class="practice-link-arrow">→</div>
+          </div>
+
+          <div class="practice-link-card" onclick="openLesson('Цветовые палитры')">
+            <div class="practice-link-icon">🎨</div>
+            <div class="practice-link-info">
+              <div class="practice-link-title">Цветовые палитры</div>
+              <div class="practice-link-sub">Инструменты и приёмы для создания гармоничных палитр</div>
+            </div>
+            <div class="practice-link-arrow">→</div>
+          </div>
+
+          <div class="practice-banner tip">
+            <p>💡 <strong>Лайфхак:</strong> используй <a href="https://www.pinterest.com" target="_blank" style="color:var(--accent)">Pinterest</a> и <a href="https://coolors.co" target="_blank" style="color:var(--accent)">Coolors.co</a> для поиска вдохновения и генерации палитр. Это сильно ускорит процесс!</p>
+          </div>
+
+          <h3>📎 Формат сдачи</h3>
+          <p>Ссылка на Figma-файл с мудбордом. Не забудь открыть доступ! ✨ Дедлайн — <strong>25 марта</strong></p>
+        </div>
+      `
+    }
+  };
+
+  let savedScrollY = 0;
+  let lastOpenedRow = null;
+
+  function openLesson(title) {
+    // Save scroll position
+    savedScrollY = window.scrollY;
+
+    // Find and remember the clicked row
+    document.querySelectorAll('.lesson-row').forEach(row => {
+      row.classList.remove('highlighted');
+      const span = row.querySelector('span');
+      if (span && span.textContent.trim() === title) {
+        lastOpenedRow = row;
+      }
+    });
+
+    document.getElementById('content-wrap').style.display = 'none';
+    hideAllPages();
+    const lp = document.getElementById('page-lesson');
+    lp.classList.add('show');
+    window.scrollTo(0, 0);
+    document.getElementById('lesson-title').textContent = title;
+
+    const data = lessonVideos[title];
+    const embed = document.getElementById('video-embed');
+    const placeholder = document.getElementById('video-placeholder');
+    const frame = document.getElementById('yt-frame');
+    const descEl = document.getElementById('lesson-desc');
+
+    if (data && data.type === 'practice') {
+      frame.src = '';
+      embed.style.display = 'none';
+      placeholder.style.display = 'none';
+      document.getElementById('lesson-meta').textContent = data.meta;
+      descEl.innerHTML = data.html;
+    } else if (data && data.type === 'video') {
+      frame.src = data.yt;
+      embed.style.display = 'block';
+      placeholder.style.display = 'none';
+      document.getElementById('lesson-meta').textContent = data.meta;
+      descEl.innerHTML = '';
+      descEl.textContent = data.desc;
+    } else {
+      frame.src = '';
+      embed.style.display = 'none';
+      placeholder.style.display = 'flex';
+      document.getElementById('lesson-meta').textContent = 'Видеоурок';
+      descEl.innerHTML = '';
+      descEl.textContent = 'Описание урока будет добавлено позже.';
+    }
+  }
+
+  function closelesson() {
+    document.getElementById('page-lesson').classList.remove('show');
+    document.getElementById('content-wrap').style.display = 'flex';
+    document.getElementById('yt-frame').src = '';
+
+    // Restore scroll position
+    requestAnimationFrame(() => {
+      window.scrollTo(0, savedScrollY);
+
+      // Highlight the last opened row
+      if (lastOpenedRow) {
+        lastOpenedRow.classList.add('highlighted');
+        setTimeout(() => lastOpenedRow.classList.remove('highlighted'), 2000);
+      }
+    });
+  }
+
+  // ─── Search ───
+  const allMaterials = [
+    // Module 1 — open
+    { title: 'Что такое веб-дизайн и зачем он нужен', module: 'Модуль 1 · Введение', week: 'Неделя 1', type: 'video', open: true },
+    { title: 'Обзор инструментов: Figma, Tilda, Readymag', module: 'Модуль 1 · Введение', week: 'Неделя 1', type: 'video', open: true },
+    { title: 'Основы UI/UX мышления', module: 'Модуль 1 · Введение', week: 'Неделя 1', type: 'video', open: true },
+    { title: 'Практика: Анализ референсов', module: 'Модуль 1 · Введение', week: 'Неделя 1', type: 'practice', open: true },
+    { title: 'Тест по модулю 1', module: 'Модуль 1 · Введение', week: 'Неделя 1', type: 'quiz', open: true },
+    // Module 2 — open
+    { title: 'Модульные сетки в дизайне', module: 'Модуль 2 · Композиция и сетки', week: 'Неделя 2', type: 'video', open: true },
+    { title: 'Правила композиции', module: 'Модуль 2 · Композиция и сетки', week: 'Неделя 2', type: 'video', open: true },
+    { title: 'Визуальная иерархия', module: 'Модуль 2 · Композиция и сетки', week: 'Неделя 2', type: 'video', open: true },
+    { title: 'Практика: Сетка для лендинга', module: 'Модуль 2 · Композиция и сетки', week: 'Неделя 2', type: 'practice', open: true },
+    // Module 3 — locked
+    { title: 'Введение в типографику', module: 'Модуль 3 · Типографика', week: 'Неделя 3', type: 'video', open: false },
+    { title: 'Шрифтовые пары', module: 'Модуль 3 · Типографика', week: 'Неделя 3', type: 'video', open: false },
+    { title: 'Размеры и масштаб текста', module: 'Модуль 3 · Типографика', week: 'Неделя 4', type: 'video', open: false },
+    { title: 'Иерархия в тексте', module: 'Модуль 3 · Типографика', week: 'Неделя 4', type: 'video', open: false },
+    { title: 'Практика: Выбор шрифтов', module: 'Модуль 3 · Типографика', week: 'Неделя 3', type: 'practice', open: false },
+    { title: 'Практика: Типографика лендинга', module: 'Модуль 3 · Типографика', week: 'Неделя 4', type: 'practice', open: false },
+    { title: 'Тест по модулю 3', module: 'Модуль 3 · Типографика', week: 'Неделя 4', type: 'quiz', open: false },
+    // Module 4 — locked
+    { title: 'Основы цветоведения', module: 'Модуль 4 · Цвет и стилистика', week: 'Неделя 5', type: 'video', open: false },
+    { title: 'Цветовые палитры', module: 'Модуль 4 · Цвет и стилистика', week: 'Неделя 5', type: 'video', open: false },
+    { title: 'Стиль и настроение', module: 'Модуль 4 · Цвет и стилистика', week: 'Неделя 6', type: 'video', open: false },
+    { title: 'Практика: Мудборд', module: 'Модуль 4 · Цвет и стилистика', week: 'Неделя 5', type: 'practice', open: false },
+    { title: 'Практика: Стилистика проекта', module: 'Модуль 4 · Цвет и стилистика', week: 'Неделя 6', type: 'practice', open: false },
+    // Module 5 — locked
+    { title: 'Figma: интерфейс и навигация', module: 'Модуль 5 · Figma', week: 'Неделя 7', type: 'video', open: false },
+    { title: 'Компоненты и автолейауты', module: 'Модуль 5 · Figma', week: 'Неделя 7', type: 'video', open: false },
+    { title: 'Прототипирование в Figma', module: 'Модуль 5 · Figma', week: 'Неделя 8', type: 'video', open: false },
+    { title: 'Практика: UI-кит', module: 'Модуль 5 · Figma', week: 'Неделя 8', type: 'practice', open: false },
+    // Module 6 — locked
+    { title: 'Адаптив: принципы и подходы', module: 'Модуль 6 · Адаптивный дизайн', week: 'Неделя 9', type: 'video', open: false },
+    { title: 'Mobile First', module: 'Модуль 6 · Адаптивный дизайн', week: 'Неделя 9', type: 'video', open: false },
+    { title: 'Практика: Адаптив лендинга', module: 'Модуль 6 · Адаптивный дизайн', week: 'Неделя 10', type: 'practice', open: false },
+    // Module 7 — locked
+    { title: 'Как собрать портфолио', module: 'Модуль 7 · Портфолио', week: 'Неделя 11', type: 'video', open: false },
+    { title: 'Презентация проекта заказчику', module: 'Модуль 7 · Портфолио', week: 'Неделя 11', type: 'video', open: false },
+    { title: 'Практика: Кейс в портфолио', module: 'Модуль 7 · Портфолио', week: 'Неделя 11', type: 'practice', open: false },
+    // Module 8 — locked
+    { title: 'Бриф и ТЗ: работа с клиентом', module: 'Модуль 8 · Финальный проект', week: 'Неделя 12', type: 'video', open: false },
+    { title: 'Финальный проект: макет сайта', module: 'Модуль 8 · Финальный проект', week: 'Неделя 12', type: 'practice', open: false },
+    { title: 'Защита финального проекта', module: 'Модуль 8 · Финальный проект', week: 'Неделя 12', type: 'practice', open: false },
+  ];
+
+  function openSearch() {
+    document.getElementById('search-overlay').classList.add('open');
+    const inp = document.getElementById('search-input');
+    inp.value = '';
+    inp.focus();
+    document.getElementById('search-results').innerHTML = '<div class="search-empty">Начните вводить название урока или темы</div>';
+  }
+
+  function closeSearch() {
+    document.getElementById('search-overlay').classList.remove('open');
+  }
+
+  // Cmd+K shortcut
+  document.addEventListener('keydown', e => {
+    if ((e.metaKey || e.ctrlKey) && e.key === 'k') { e.preventDefault(); openSearch(); }
+    if (e.key === 'Escape') closeSearch();
+  });
+
+  function doSearch(query) {
+    const container = document.getElementById('search-results');
+    const q = query.trim().toLowerCase();
+
+    if (!q) {
+      container.innerHTML = '<div class="search-empty">Начните вводить название урока или темы</div>';
+      return;
+    }
+
+    const results = allMaterials.filter(m =>
+      m.title.toLowerCase().includes(q) ||
+      m.module.toLowerCase().includes(q) ||
+      m.week.toLowerCase().includes(q)
+    );
+
+    if (!results.length) {
+      container.innerHTML = '<div class="search-empty">Ничего не найдено по запросу «' + q.replace(/</g,'&lt;') + '»</div>';
+      return;
+    }
+
+    container.innerHTML = results.map(m => {
+      const iconCls = m.type === 'video' ? 'video' : m.type === 'practice' ? 'practice' : 'quiz';
+      const iconEmoji = m.type === 'video' ? '▶' : m.type === 'practice' ? '✏' : '?';
+      const badgeCls = m.open ? 'open' : 'locked';
+      const badgeText = m.open ? 'Доступен' : '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>Откроется позже';
+      const dimStyle = m.open ? '' : 'opacity:0.45;';
+
+      // Highlight matching text
+      const highlighted = highlightMatch(m.title, q);
+
+      return `<div class="search-result-item" style="${dimStyle}" onclick="searchGoTo('${m.title.replace(/'/g,"\\'")}', ${m.open})">
+        <div class="sr-icon ${iconCls}">${iconEmoji}</div>
+        <div class="sr-info">
+          <div class="sr-title">${highlighted}</div>
+          <div class="sr-meta">
+            <span>${m.module}</span>
+            <span>·</span>
+            <span>${m.week}</span>
+          </div>
+        </div>
+        <div class="sr-badge ${badgeCls}">${badgeText}</div>
+      </div>`;
+    }).join('');
+  }
+
+  function highlightMatch(text, query) {
+    const idx = text.toLowerCase().indexOf(query);
+    if (idx === -1) return text;
+    const before = text.slice(0, idx);
+    const match = text.slice(idx, idx + query.length);
+    const after = text.slice(idx + query.length);
+    return before + '<mark>' + match + '</mark>' + after;
+  }
+
+  function searchGoTo(title, isOpen) {
+    closeSearch();
+    if (isOpen) {
+      openLesson(title);
+    } else {
+      showToast('Материал откроется позже');
+    }
+  }
+
+  // ─── Challenge Page ───
+  const challengeRanking = [
+    { name: 'Васильева Олеся', points: 340 },
+    { name: 'Новикова Екатерина', points: 310 },
+    { name: 'Рахматуллина Рузана', points: 285 },
+    { name: 'Петрова Алина', points: 240 },
+    { name: 'Иванова Мария', points: 180 },
+    { name: 'Смирнова Дарья', points: 155 },
+    { name: 'Сорокина Полина', points: 130 },
+    { name: 'Козлов Артём', points: 90 },
+    { name: 'Кузнецов Даниил', points: 60 },
+    { name: 'Фёдоров Никита', points: 25 },
+  ];
+
+  const MY_CHALLENGE_INDEX = 4;
+
+  const challengeTasks = [
+    { task: 'Отправить холодную рассылку (10+ писем)', points: '25 баллов' },
+    { task: 'Написать пост-кейс и опубликовать', points: '40 баллов' },
+    { task: 'Откликнуться на 5+ вакансий/проектов', points: '20 баллов' },
+    { task: 'Провести аудит сайта потенциальному клиенту', points: '50 баллов' },
+    { task: 'Договориться о тестовом задании', points: '60 баллов' },
+    { task: 'Получить первый оплаченный заказ', points: '100 баллов' },
+  ];
+
+  const challengeLessons = [
+    { title: 'Как устроен челлендж и разбаловка', type: 'video', duration: '8:20', desc: 'Правила челленджа, как зарабатывать баллы, призы' },
+    { title: 'Где искать первых клиентов', type: 'video', duration: '14:30', desc: 'Каналы поиска: биржи, соцсети, холодные рассылки' },
+    { title: 'Как писать холодные сообщения', type: 'video', duration: '11:45', desc: 'Шаблоны, примеры, ошибки в рассылках' },
+    { title: 'Аудит сайта как способ продажи', type: 'video', duration: '16:00', desc: 'Как делать мини-аудит и предлагать свои услуги' },
+    { title: 'Как оформить кейс для портфолио', type: 'video', duration: '12:10', desc: 'Структура кейса, которая продаёт' },
+    { title: 'Первый заказ: от переписки до оплаты', type: 'video', duration: '18:30', desc: 'Договор, предоплата, процесс работы' },
+  ];
+
+  function renderChallengePage() {
+    const me = challengeRanking[MY_CHALLENGE_INDEX];
+    const myPlace = MY_CHALLENGE_INDEX + 1;
+    const topPoints = challengeRanking[0].points;
+    const maxPoints = topPoints;
+    const dayOfChallenge = 7;
+
+    // ── Stats ──
+    document.getElementById('challenge-stats').innerHTML = `
+      <div style="display:grid; grid-template-columns:1fr 1fr 1fr; gap:12px;">
+        <div style="background:var(--surface); border:1px solid var(--border); border-radius:14px; padding:20px; text-align:center;">
+          <div style="font-family:'Fraunces',serif; font-size:32px; font-weight:700; color:var(--accent);">${me.points}</div>
+          <div style="font-size:12px; color:var(--text-dim); margin-top:4px;">Баллов</div>
+        </div>
+        <div style="background:var(--surface); border:1px solid var(--border); border-radius:14px; padding:20px; text-align:center;">
+          <div style="font-family:'Fraunces',serif; font-size:32px; font-weight:700; color:var(--accent);">${myPlace}</div>
+          <div style="font-size:12px; color:var(--text-dim); margin-top:4px;">Место</div>
+        </div>
+        <div style="background:var(--surface); border:1px solid var(--border); border-radius:14px; padding:20px; text-align:center;">
+          <div style="font-family:'Fraunces',serif; font-size:32px; font-weight:700; color:var(--accent);">${dayOfChallenge}/21</div>
+          <div style="font-size:12px; color:var(--text-dim); margin-top:4px;">День</div>
+        </div>
+      </div>`;
+
+    // ── Challenge Lessons ──
+    document.getElementById('challenge-form').innerHTML = `
+      <div style="background:var(--surface); border:1px solid var(--border); border-radius:14px; padding:24px;">
+        <div style="font-size:12px; color:var(--text-dim); text-transform:uppercase; letter-spacing:1px; margin-bottom:14px;">Уроки по челленджу</div>
+        ${challengeLessons.map((l, i) => `
+          <div style="display:flex; align-items:center; gap:14px; padding:12px 14px; background:var(--surface-2); border-radius:10px; margin-bottom:8px; cursor:pointer; transition:all 0.15s;" onmouseover="this.style.outline='1px solid var(--accent)'" onmouseout="this.style.outline='none'" onclick="openLesson('${l.title}')">
+            <div style="width:36px; height:36px; border-radius:8px; background:#3B2FFF22; display:flex; align-items:center; justify-content:center; font-size:14px; color:#7B73FF; flex-shrink:0;">▶</div>
+            <div style="flex:1; min-width:0;">
+              <div style="font-size:14px; font-weight:500;">${l.title}</div>
+              <div style="font-size:12px; color:var(--text-dim); margin-top:2px;">${l.desc}</div>
+            </div>
+            <div style="font-size:12px; color:var(--text-dim); flex-shrink:0;">${l.duration}</div>
+          </div>`).join('')}
+      </div>`;
+
+    // ── Scoring ──
+    document.getElementById('challenge-log').innerHTML = `
+      <div style="background:var(--surface); border:1px solid var(--border); border-radius:14px; padding:24px;">
+        <div style="font-size:12px; color:var(--text-dim); text-transform:uppercase; letter-spacing:1px; margin-bottom:14px;">Разбаловка</div>
+        ${challengeTasks.map(t => `
+          <div style="display:flex; justify-content:space-between; align-items:center; padding:10px 0; border-bottom:1px solid var(--border); font-size:13px;">
+            <span>${t.task}</span>
+            <span style="color:var(--accent); font-weight:600; flex-shrink:0; margin-left:16px;">${t.points}</span>
+          </div>`).join('')}
+      </div>`;
+
+    // ── Character ──
+    const char = getCharacter(me.points);
+    document.getElementById('challenge-character').innerHTML = `
+      <div style="background:var(--surface); border:1px solid var(--border); border-radius:14px; padding:24px; text-align:center; margin-bottom:16px;">
+        <div style="font-size:64px; line-height:1;">${char.emoji}</div>
+        <div style="font-family:'Fraunces',serif; font-size:16px; font-weight:600; margin-top:10px; color:var(--accent);">${char.level}</div>
+        <div style="font-size:12px; color:var(--text-dim); margin-top:8px; line-height:1.5; padding:10px 12px; background:var(--surface-2); border-radius:10px;">«${char.msg}»</div>
+      </div>`;
+
+    // ── Challenge Ranking ──
+    const medals = ['🥇', '🥈', '🥉'];
+    document.getElementById('challenge-ranking').innerHTML = `
+      <div style="background:var(--surface); border:1px solid var(--border); border-radius:14px; padding:24px;">
+        <div style="font-size:12px; color:var(--text-dim); text-transform:uppercase; letter-spacing:1px; margin-bottom:14px;">Рейтинг челленджа</div>
+        ${challengeRanking.map((s, i) => {
+          const place = i + 1;
+          const isPodium = place <= 3;
+          const isMe = i === MY_CHALLENGE_INDEX;
+          const initials = s.name.split(' ').map(w => w[0]).join('');
+          const pLabel = isPodium ? medals[i] : place;
+          const barW = Math.round((s.points / maxPoints) * 100);
+          const highlight = isMe ? 'outline:2px solid var(--accent); outline-offset:-2px;' : '';
+          const bg = isPodium ? 'background:var(--accent-dim);' : '';
+
+          return `<div style="display:flex; align-items:center; gap:10px; padding:9px 10px; border-radius:10px; margin-bottom:4px; ${bg}${highlight}">
+            <div style="min-width:24px; text-align:center; font-size:${isPodium ? '15px' : '12px'}; font-weight:600; color:var(--text-dim);">${pLabel}</div>
+            <div style="width:28px; height:28px; border-radius:50%; background:var(--accent); display:flex; align-items:center; justify-content:center; font-weight:600; font-size:10px; color:var(--bg); flex-shrink:0;">${initials}</div>
+            <div style="flex:1; min-width:0; font-size:13px; font-weight:${isMe ? '600' : '400'}; ${isMe ? 'color:var(--accent);' : ''} white-space:nowrap; overflow:hidden; text-overflow:ellipsis;">${s.name}${isMe ? ' (ты)' : ''}</div>
+            <div style="font-size:13px; font-weight:600; color:var(--accent); flex-shrink:0;">${s.points}</div>
+          </div>`;
+        }).join('')}
+      </div>`;
+  }
+
+  // ─── Logout ───
+  function showLogoutModal() {
+    document.getElementById('logout-modal').style.display = 'flex';
+  }
+  function closeLogoutModal() {
+    document.getElementById('logout-modal').style.display = 'none';
+  }
+  function confirmLogout() {
+    closeLogoutModal();
+    // Hide everything
+    document.querySelector('.sidebar').style.display = 'none';
+    document.getElementById('content-wrap').style.display = 'none';
+    document.getElementById('page-lesson').classList.remove('show');
+    ['page-curators','page-challenge','page-settings','page-links','page-admin-content','page-curator-grades'].forEach(id => {
+      const el = document.getElementById(id);
+      if (el) el.style.display = 'none';
+    });
+    // Show login
+    document.getElementById('login-screen').style.display = 'flex';
+  }
+
+  function doLogin() {
+    const email = document.getElementById('login-email').value.trim();
+    const pass = document.getElementById('login-pass').value.trim();
+    if (!email) { showToast('Введите email'); return; }
+    if (!pass) { showToast('Введите пароль'); return; }
+    // Hide login, show platform
+    document.getElementById('login-screen').style.display = 'none';
+    document.querySelector('.sidebar').style.display = 'flex';
+    document.getElementById('content-wrap').style.display = 'flex';
+    renderNav();
+    showToast('Добро пожаловать!');
+  }
+
+  // ─── Settings ───
+  function saveSettings() {
+    const fname = document.getElementById('settings-fname').value;
+    const lname = document.getElementById('settings-lname').value;
+    const displayName = [fname, lname].filter(Boolean).join(' ') || 'Ученик';
+    document.getElementById('settings-display-name').textContent = displayName;
+    document.querySelector('.user-name').textContent = displayName;
+    const ava = document.querySelector('.user-avatar');
+    if (!ava.querySelector('img')) {
+      ava.textContent = displayName.split(' ').map(w => w[0]).join('').slice(0, 2);
+    }
+    showToast('Данные сохранены');
+  }
+
+  function handleAvatarUpload(input) {
+    if (input.files && input.files[0]) {
+      const reader = new FileReader();
+      reader.onload = function(e) {
+        const ava = document.getElementById('settings-avatar');
+        ava.innerHTML = `<img src="${e.target.result}" style="width:80px; height:80px; border-radius:50%; object-fit:cover;">
+          <div style="position:absolute; bottom:0; right:0; width:24px; height:24px; border-radius:50%; background:var(--surface); border:2px solid var(--border); display:flex; align-items:center; justify-content:center;">
+            <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="var(--text-dim)" stroke-width="2"><path d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z"/><circle cx="12" cy="13" r="4"/></svg>
+          </div>`;
+        showToast('Фото обновлено');
+      };
+      reader.readAsDataURL(input.files[0]);
+    }
+  }
+
+  // ─── Role System ───
+  let currentRole = 'student'; // 'admin', 'curator', 'student'
+
+  const ICONS = {
+    program: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></svg>',
+    challenge: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M13 2L3 14h9l-1 8 10-12h-9l1-8z"/></svg>',
+    curators: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>',
+    settings: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83-2.83l.06-.06A1.65 1.65 0 0 0 4.68 15a1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 2.83-2.83l.06.06A1.65 1.65 0 0 0 9 4.68a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 2.83l-.06.06A1.65 1.65 0 0 0 19.4 9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>',
+    content: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M11 4H4a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7"/><path d="M18.5 2.5a2.121 2.121 0 0 1 3 3L12 15l-4 1 1-4 9.5-9.5z"/></svg>',
+    grades: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 11l3 3L22 4"/><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/></svg>',
+  };
+
+  const roleNavs = {
+    admin: [
+      { page: 'courses', label: 'Программа', icon: 'program' },
+      { page: 'challenge', label: 'Челлендж', icon: 'challenge' },
+      { page: 'curators', label: 'Кураторы', icon: 'curators' },
+      { page: 'roles', label: 'Роли', icon: 'grades' },
+      { page: 'settings', label: 'Настройки', icon: 'settings' },
+    ],
+    curator: [
+      { page: 'courses', label: 'Программа', icon: 'program' },
+      { page: 'curator-grades', label: 'Успеваемость', icon: 'grades' },
+      { page: 'challenge', label: 'Челлендж', icon: 'challenge' },
+      { page: 'curators', label: 'Кураторы', icon: 'curators' },
+      { page: 'settings', label: 'Настройки', icon: 'settings' },
+    ],
+    student: [
+      { page: 'courses', label: 'Программа', icon: 'program' },
+      { page: 'challenge', label: 'Челлендж', icon: 'challenge' },
+      { page: 'curators', label: 'Кураторы', icon: 'curators' },
+      { page: 'settings', label: 'Настройки', icon: 'settings' },
+    ],
+  };
+
+  const roleLabels = { admin: 'Администратор', curator: 'Куратор', student: 'Группа 1' };
+
+  function setRole(role) {
+    currentRole = role;
+    renderNav();
+    document.querySelector('.user-role').textContent = roleLabels[role];
+
+    // Toggle admin mode
+    if (role === 'admin') {
+      document.body.classList.add('admin-mode');
+      applyAdminMode();
+    } else {
+      document.body.classList.remove('admin-mode');
+      removeAdminMode();
+    }
+
+    showPage('courses');
+  }
+
+  // Full modules data for admin
+  const adminModules = [
+    { num: 1, title: 'Введение в веб-дизайн', published: true, editing: false, lessons: [
+      { title: 'Что такое веб-дизайн и зачем он нужен', type: 'video' },
+      { title: 'Обзор инструментов: Figma, Tilda, Readymag', type: 'video' },
+      { title: 'Основы UI/UX мышления', type: 'video' },
+      { title: 'Практика: Анализ референсов', type: 'practice' },
+      { title: 'Тест по модулю', type: 'quiz' },
+      { title: 'Воркшоп: Разбор лучших сайтов', type: 'workshop' },
+      { title: 'Чайный урок: История веб-дизайна', type: 'tea' },
+    ]},
+    { num: 2, title: 'Композиция и сетки', published: true, editing: false, lessons: [
+      { title: 'Модульные сетки в дизайне', type: 'video' },
+      { title: 'Правила композиции', type: 'video' },
+      { title: 'Визуальная иерархия', type: 'video' },
+      { title: 'Отступы и воздух в макете', type: 'video' },
+      { title: 'Практика: Сетка для лендинга', type: 'practice' },
+      { title: 'Тест по модулю', type: 'quiz' },
+      { title: 'Эфир: Q&A по композиции', type: 'stream' },
+      { title: 'Чайный урок: Золотое сечение в дизайне', type: 'tea' },
+    ]},
+    { num: 3, title: 'Типографика', published: false, editing: false, lessons: [
+      { title: 'Введение в типографику', type: 'video' },
+      { title: 'Шрифтовые пары', type: 'video' },
+      { title: 'Размеры и масштаб текста', type: 'video' },
+      { title: 'Иерархия в тексте', type: 'video' },
+      { title: 'Практика: Выбор шрифтов', type: 'practice' },
+      { title: 'Практика: Типографика лендинга', type: 'practice' },
+      { title: 'Тест по модулю', type: 'quiz' },
+      { title: 'Воркшоп: Живой разбор типографики', type: 'workshop' },
+    ]},
+    { num: 4, title: 'Цвет и стилистика', published: false, editing: false, lessons: [
+      { title: 'Основы цветоведения', type: 'video' },
+      { title: 'Цветовые палитры', type: 'video' },
+      { title: 'Стиль и настроение', type: 'video' },
+      { title: 'Контраст и акценты', type: 'video' },
+      { title: 'Практика: Мудборд', type: 'practice' },
+      { title: 'Практика: Стилистика проекта', type: 'practice' },
+      { title: 'Эфир: Тренды цвета 2026', type: 'stream' },
+      { title: 'Чайный урок: Психология цвета', type: 'tea' },
+    ]},
+    { num: 5, title: 'Figma: от макета к прототипу', published: false, editing: false, lessons: [
+      { title: 'Figma: интерфейс и навигация', type: 'video' },
+      { title: 'Фреймы и автолейауты', type: 'video' },
+      { title: 'Компоненты и варианты', type: 'video' },
+      { title: 'Стили и переменные', type: 'video' },
+      { title: 'Прототипирование', type: 'video' },
+      { title: 'Практика: UI-кит', type: 'practice' },
+      { title: 'Практика: Прототип лендинга', type: 'practice' },
+      { title: 'Тест по модулю', type: 'quiz' },
+      { title: 'Воркшоп: Прототип за 60 минут', type: 'workshop' },
+    ]},
+    { num: 6, title: 'Адаптивный дизайн', published: false, editing: false, lessons: [
+      { title: 'Адаптив: принципы и подходы', type: 'video' },
+      { title: 'Mobile First', type: 'video' },
+      { title: 'Брейкпоинты и сетки', type: 'video' },
+      { title: 'Практика: Адаптив лендинга', type: 'practice' },
+      { title: 'Тест по модулю', type: 'quiz' },
+    ]},
+    { num: 7, title: 'Портфолио и презентация', published: false, editing: false, lessons: [
+      { title: 'Как собрать портфолио', type: 'video' },
+      { title: 'Структура кейса', type: 'video' },
+      { title: 'Презентация проекта заказчику', type: 'video' },
+      { title: 'Практика: Кейс в портфолио', type: 'practice' },
+      { title: 'Эфир: Портфолио-ревью', type: 'stream' },
+    ]},
+    { num: 8, title: 'Финальный проект', published: false, editing: false, lessons: [
+      { title: 'Бриф и ТЗ: работа с клиентом', type: 'video' },
+      { title: 'Финальный проект: макет сайта', type: 'practice' },
+      { title: 'Защита финального проекта', type: 'practice' },
+      { title: 'Чайный урок: Жизнь после курса', type: 'tea' },
+    ]},
+  ];
+
+  const TYPE_CONFIG = {
+    video:    { cls: 'type-video',    label: 'урок',     icon: '📹' },
+    practice: { cls: 'type-practice', label: 'практика', icon: '✏️' },
+    quiz:     { cls: 'type-quiz',     label: 'тест',     icon: '🧠' },
+    workshop: { cls: 'type-workshop', label: 'воркшоп',  icon: '🛠' },
+    stream:   { cls: 'type-stream',   label: 'эфир',     icon: '🔴' },
+    tea:      { cls: 'type-tea',      label: 'чайный',   icon: '🍵' },
+  };
+
+  function applyAdminMode() {
+    const grid = document.querySelector('.modules-grid');
+
+    grid.innerHTML = adminModules.map(m => {
+      const statusCls = m.published ? 'status-published' : 'status-draft';
+      const statusText = m.published ? 'Опубликован' : 'Черновик';
+      const isEditing = m.editing;
+
+      const editToggle = isEditing
+        ? `<button onclick="event.stopPropagation(); toggleModuleEdit(${m.num}, false)" style="padding:4px 12px; background:var(--accent); color:var(--bg); border:none; border-radius:6px; font-family:'Outfit',sans-serif; font-size:11px; cursor:pointer;">Сохранить</button>`
+        : `<button onclick="event.stopPropagation(); toggleModuleEdit(${m.num}, true)" style="padding:4px 12px; background:var(--surface-2); color:var(--text-dim); border:1px solid var(--border); border-radius:6px; font-family:'Outfit',sans-serif; font-size:11px; cursor:pointer;">Редактировать</button>`;
+
+      const congratsBtn = `<button onclick="event.stopPropagation(); editCongrats(${m.num})" style="padding:4px 10px; background:none; color:var(--text-dim); border:1px solid var(--border); border-radius:6px; font-family:'Outfit',sans-serif; font-size:11px; cursor:pointer;" title="Редактировать поздравление">🏅</button>`;
+
+      return `<div class="module-card open" style="opacity:1;" onclick="toggleModule(this)">
+        <div class="module-header">
+          <div class="module-left">
+            <div class="module-num" style="background:var(--surface-2); color:var(--text-dim);">${m.num}</div>
+            <div>
+              <div class="module-title">${m.title}</div>
+              <div class="module-meta">${m.lessons.length} материалов</div>
+            </div>
+          </div>
+          <div style="display:flex; align-items:center; gap:8px;">
+            ${congratsBtn}
+            ${editToggle}
+            <div class="module-status ${statusCls}">${statusText}</div>
+          </div>
+        </div>
+        <div class="module-lessons" style="display:block;">
+          ${m.lessons.map((l, idx) => {
+            const tc = TYPE_CONFIG[l.type] || TYPE_CONFIG.video;
+            const isTea = l.type === 'tea';
+            const teaStyle = isTea ? 'border-left:3px solid var(--warning); padding-left:12px; margin-left:-4px; opacity:0.75;' : '';
+            const teaBadge = isTea ? '<span style="font-size:9px; padding:2px 6px; border-radius:4px; background:var(--warning-dim); color:var(--warning); margin-left:4px;">необязательный</span>' : '';
+
+            if (isEditing) {
+              return `<div class="lesson-row" style="${teaStyle}" draggable="true" ondragstart="dragStart(event,${m.num},${idx})" ondragover="event.preventDefault(); this.style.borderTop='2px solid var(--accent)'" ondragleave="this.style.borderTop=''" ondrop="dropLesson(event,${m.num},${idx}); this.style.borderTop=''" onclick="event.stopPropagation()">
+                <div style="cursor:grab; color:var(--text-dim); flex-shrink:0; display:flex;" onclick="event.stopPropagation()">
+                  <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><circle cx="9" cy="5" r="1.5"/><circle cx="15" cy="5" r="1.5"/><circle cx="9" cy="12" r="1.5"/><circle cx="15" cy="12" r="1.5"/><circle cx="9" cy="19" r="1.5"/><circle cx="15" cy="19" r="1.5"/></svg>
+                </div>
+                <span style="font-size:14px;">${tc.icon}</span>
+                <span>${l.title}</span>
+                <span class="lesson-type ${tc.cls}">${tc.label}</span>${teaBadge}
+                <div class="admin-edit-btn" style="display:flex;" onclick="event.stopPropagation(); openEditModal('${l.title.replace(/'/g,"\\'")}')">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M11 4H4a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7"/><path d="M18.5 2.5a2.121 2.121 0 0 1 3 3L12 15l-4 1 1-4 9.5-9.5z"/></svg>
+                </div>
+                <div class="admin-edit-btn" style="display:flex; border-color:var(--danger)44;" onclick="event.stopPropagation(); deleteLessonFromModule(${m.num},${idx})" onmouseover="this.style.borderColor='#FF4A6B'; this.style.color='#FF4A6B'" onmouseout="this.style.borderColor='#FF4A6B44'; this.style.color='var(--text-dim)'">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+                </div>
+              </div>`;
+            } else {
+              return `<div class="lesson-row" style="${teaStyle}" onclick="event.stopPropagation(); openLesson('${l.title.replace(/'/g,"\\'")}')">
+                <span style="font-size:14px;">${tc.icon}</span>
+                <span>${l.title}</span>
+                <span class="lesson-type ${tc.cls}">${tc.label}</span>${teaBadge}
+              </div>`;
+            }
+          }).join('')}
+          ${isEditing ? `<div onclick="event.stopPropagation(); addLessonToModule(${m.num})" style="display:flex; align-items:center; justify-content:center; gap:8px; padding:10px; margin-top:4px; border:1px dashed var(--border); border-radius:8px; cursor:pointer; font-size:13px; color:var(--text-dim); transition:all 0.15s;" onmouseover="this.style.borderColor='var(--accent)'; this.style.color='var(--accent)'" onmouseout="this.style.borderColor='var(--border)'; this.style.color='var(--text-dim)'">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
+            Добавить материал
+          </div>` : ''}
+        </div>
+      </div>`;
+    }).join('');
+  }
+
+  function editCongrats(moduleNum) {
+    const current = moduleCongratsText[moduleNum] || '';
+    const newText = prompt('Текст поздравления для модуля ' + moduleNum + ':', current);
+    if (newText !== null) {
+      moduleCongratsText[moduleNum] = newText;
+      showToast('Поздравление обновлено');
+    }
+  }
+
+  function toggleModuleEdit(moduleNum, editing) {
+    const mod = adminModules.find(m => m.num === moduleNum);
+    if (mod) {
+      if (!editing) showToast('Модуль «' + mod.title + '» сохранён');
+      mod.editing = editing;
+      applyAdminMode();
+    }
+  }
+
+  function removeAdminMode() {
+    const grid = document.querySelector('.modules-grid');
+    const lockSvg = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>';
+
+    grid.innerHTML = adminModules.map(m => {
+      if (m.published) {
+        const lessonsHTML = m.lessons.map(l => {
+          const tc = TYPE_CONFIG[l.type] || TYPE_CONFIG.video;
+          const isTea = l.type === 'tea';
+          const teaStyle = isTea ? 'border-left:3px solid var(--warning); padding-left:12px; margin-left:-4px; opacity:0.75;' : '';
+          const teaBadge = isTea ? '<span style="font-size:9px; padding:2px 6px; border-radius:4px; background:var(--warning-dim); color:var(--warning); margin-left:4px;">необязательный</span>' : '';
+          return `<div class="lesson-row" style="${teaStyle}" onclick="event.stopPropagation(); openLesson('${l.title.replace(/'/g,"\\'")}')">
+            <div class="lesson-check-zone" onclick="event.stopPropagation(); toggleCheck(this.querySelector('.lesson-check'))"><div class="lesson-check"></div></div>
+            <span style="font-size:14px;">${tc.icon}</span>
+            <span>${l.title}</span>
+            <span class="lesson-type ${tc.cls}">${tc.label}</span>${teaBadge}
+          </div>`;
+        }).join('');
+
+        return `<div class="module-card" onclick="toggleModule(this)">
+          <div class="module-header">
+            <div class="module-left">
+              <div class="module-num">${m.num}</div>
+              <div><div class="module-title">${m.title}</div><div class="module-meta">${m.lessons.length} материалов</div></div>
+            </div>
+            <div class="module-status status-current">Доступен</div>
+          </div>
+          <div class="module-lessons">${lessonsHTML}</div>
+        </div>`;
+      } else {
+        return `<div class="module-card locked" onclick="toggleModule(this)">
+          <div class="module-header">
+            <div class="module-left">
+              <div class="module-num">${lockSvg}</div>
+              <div><div class="module-title">${m.title}</div><div class="module-meta">${m.lessons.length} материалов</div></div>
+            </div>
+            <div class="module-status status-locked">Откроется позже</div>
+          </div>
+        </div>`;
+      }
+    }).join('');
+
+    loadCheckState();
+    document.querySelectorAll('.lesson-check.checked').forEach(c => {
+      const row = c.closest('.lesson-row');
+      if (row) row.classList.add('completed');
+    });
+    updateModuleStatuses();
+  }
+
+  function saveModuleDate(moduleNum) {
+    const mod = adminModules.find(m => m.num === moduleNum);
+    if (!mod) return;
+    const dateInput = document.getElementById('pub-date-' + moduleNum);
+    const newDate = dateInput.value;
+    mod.pubDate = newDate;
+
+    // Check if publication date <= today → auto-publish
+    const today = new Date();
+    today.setHours(0, 0, 0, 0);
+    const pubDate = new Date(newDate);
+    const wasDraft = !mod.published;
+
+    if (pubDate <= today) {
+      mod.published = true;
+      applyAdminMode();
+      if (wasDraft) {
+        showToast('Модуль «' + mod.title + '» опубликован!');
+      } else {
+        showToast('Дата сохранена');
+      }
+    } else {
+      mod.published = false;
+      applyAdminMode();
+      showToast('Дата сохранена · выйдет ' + newDate);
+    }
+  }
+
+  function addLessonToModule(moduleNum) {
+    const mod = adminModules.find(m => m.num === moduleNum);
+    if (mod) {
+      const newTitle = 'Новый материал ' + (mod.lessons.length + 1);
+      mod.lessons.push({ title: newTitle, type: 'video' });
+      applyAdminMode();
+      showToast('Материал добавлен в модуль ' + moduleNum);
+    }
+  }
+
+  function deleteLessonFromModule(moduleNum, lessonIdx) {
+    const mod = adminModules.find(m => m.num === moduleNum);
+    if (mod && mod.lessons[lessonIdx]) {
+      const title = mod.lessons[lessonIdx].title;
+      mod.lessons.splice(lessonIdx, 1);
+      applyAdminMode();
+      showToast('Удалено: ' + title);
+    }
+  }
+
+  // Drag and drop
+  let dragData = null;
+
+  function dragStart(e, moduleNum, lessonIdx) {
+    dragData = { moduleNum, lessonIdx };
+    e.dataTransfer.effectAllowed = 'move';
+    e.target.style.opacity = '0.4';
+    setTimeout(() => { if(e.target) e.target.style.opacity = '1'; }, 300);
+  }
+
+  function dropLesson(e, targetModuleNum, targetIdx) {
+    e.preventDefault();
+    if (!dragData) return;
+    const srcMod = adminModules.find(m => m.num === dragData.moduleNum);
+    const tgtMod = adminModules.find(m => m.num === targetModuleNum);
+    if (!srcMod || !tgtMod) return;
+
+    const [item] = srcMod.lessons.splice(dragData.lessonIdx, 1);
+    tgtMod.lessons.splice(targetIdx, 0, item);
+    dragData = null;
+    applyAdminMode();
+    showToast('Материал перемещён');
+  }
+
+  function openEditModal(title) {
+    document.getElementById('edit-modal').dataset.originalTitle = title;
+    document.getElementById('edit-title').value = title;
+    document.getElementById('edit-video').value = '';
+    document.getElementById('edit-desc').value = '';
+    document.getElementById('edit-date').value = '2026-03-10';
+    document.getElementById('edit-modal').style.display = 'flex';
+  }
+
+  function closeEditModal() {
+    document.getElementById('edit-modal').style.display = 'none';
+  }
+
+  function saveEdit() {
+    const newTitle = document.getElementById('edit-title').value.trim();
+    const oldTitle = document.getElementById('edit-modal').dataset.originalTitle;
+    if (newTitle && oldTitle) {
+      // Find and update in adminModules
+      for (const mod of adminModules) {
+        const lesson = mod.lessons.find(l => l.title === oldTitle);
+        if (lesson) {
+          lesson.title = newTitle;
+          const videoUrl = document.getElementById('edit-video').value.trim();
+          const desc = document.getElementById('edit-desc').value.trim();
+          if (videoUrl) lesson.videoUrl = videoUrl;
+          if (desc) lesson.desc = desc;
+          break;
+        }
+      }
+    }
+    closeEditModal();
+    applyAdminMode();
+    showToast('Сохранено: ' + newTitle);
+  }
+
+  function renderNav() {
+    const container = document.getElementById('nav-items');
+    const items = roleNavs[currentRole];
+    // Role switcher (demo)
+    let html = `<div style="margin-bottom:16px; display:flex; gap:4px;">
+      ${['admin','curator','student'].map(r => `
+        <button onclick="setRole('${r}')" style="flex:1; padding:5px 0; font-size:10px; font-family:'Outfit',sans-serif; border:1px solid ${currentRole===r?'var(--accent)':'var(--border)'}; background:${currentRole===r?'var(--accent-dim)':'var(--surface-2)'}; color:${currentRole===r?'var(--accent)':'var(--text-dim)'}; border-radius:6px; cursor:pointer; text-transform:uppercase; letter-spacing:0.5px;">${r==='admin'?'Админ':r==='curator'?'Куратор':'Ученик'}</button>
+      `).join('')}
+    </div>`;
+
+    html += '<div class="nav-section">Разделы</div>';
+    html += items.map((item, i) =>
+      `<div class="nav-item${i===0?' active':''}" onclick="showPage('${item.page}')">
+        ${ICONS[item.icon]}
+        ${item.label}
+      </div>`
+    ).join('');
+
+    container.innerHTML = html;
+  }
+
+  // ─── Curator Grades ───
+  const practiceNames = ['Анализ референсов','Сетка для лендинга','Выбор шрифтов','Типографика лендинга','Мудборд','Стилистика проекта','UI-кит','Адаптив лендинга','Кейс в портфолио','Финальный проект','Прототип в Figma','Адаптив мобильного','Брендинг проекта','Презентация кейса','Итоговый макет','Защита проекта'];
+
+  function renderCuratorGrades() {
+    // Student search dropdown
+    renderStudentDropdown('');
+
+    // Practice dropdown
+    renderPracticeDropdown('');
+
+    // Close dropdowns on outside click
+    document.addEventListener('click', (e) => {
+      if (!e.target.closest('#grade-practice-input') && !e.target.closest('#practice-dropdown')) {
+        document.getElementById('practice-dropdown').style.display = 'none';
+      }
+      if (!e.target.closest('#grade-student-input') && !e.target.closest('#student-dropdown')) {
+        document.getElementById('student-dropdown').style.display = 'none';
+      }
+    });
+
+    // Render chart and overview
+    renderGradesChart();
+    renderGradesOverview();
+  }
+
+  // ── Student search dropdown ──
+  function renderStudentDropdown(filter) {
+    const dd = document.getElementById('student-dropdown');
+    const q = filter.toLowerCase();
+    const filtered = students.filter(s => !q || s.name.toLowerCase().includes(q) || s.tg.toLowerCase().includes(q));
+    dd.innerHTML = filtered.map(s => {
+      const label = s.name + ' — ' + s.tg;
+      const highlighted = q ? label.replace(new RegExp('(' + q.replace(/[.*+?^${}()|[\]\\]/g,'\\$&') + ')', 'gi'), '<span style="color:var(--accent);font-weight:600;">$1</span>') : label;
+      return `<div onclick="selectStudent('${s.name} — ${s.tg}')" style="padding:9px 14px; font-size:13px; cursor:pointer; transition:background 0.1s; color:var(--text-dim);" onmouseover="this.style.background='var(--surface-2)'" onmouseout="this.style.background='none'">${highlighted}</div>`;
+    }).join('');
+    if (!filtered.length) dd.innerHTML = '<div style="padding:12px 14px; font-size:12px; color:var(--text-dim);">Не найдено</div>';
+  }
+
+  function filterStudents(val) {
+    document.getElementById('student-dropdown').style.display = 'block';
+    renderStudentDropdown(val);
+  }
+
+  function selectStudent(label) {
+    document.getElementById('grade-student-input').value = label;
+    document.getElementById('student-dropdown').style.display = 'none';
+  }
+
+  // ── Practice dropdown with numbering ──
+  function renderPracticeDropdown(filter) {
+    const dd = document.getElementById('practice-dropdown');
+    const q = filter.toLowerCase();
+    const filtered = practiceNames.map((p, i) => ({ num: i + 1, name: p })).filter(p => !q || p.name.toLowerCase().includes(q) || String(p.num).includes(q));
+    dd.innerHTML = filtered.map(p => {
+      const label = p.num + '. ' + p.name;
+      const highlighted = q ? label.replace(new RegExp('(' + q.replace(/[.*+?^${}()|[\]\\]/g,'\\$&') + ')', 'gi'), '<span style="color:var(--accent);font-weight:600;">$1</span>') : label;
+      return `<div onclick="selectPractice('${p.num}. ${p.name}')" style="padding:9px 14px; font-size:13px; cursor:pointer; transition:background 0.1s; color:var(--text-dim);" onmouseover="this.style.background='var(--surface-2)'" onmouseout="this.style.background='none'">${highlighted}</div>`;
+    }).join('');
+    if (!filtered.length) dd.innerHTML = '<div style="padding:12px 14px; font-size:12px; color:var(--text-dim);">Не найдено</div>';
+  }
+
+  function filterPractices(val) {
+    document.getElementById('practice-dropdown').style.display = 'block';
+    renderPracticeDropdown(val);
+  }
+
+  function selectPractice(name) {
+    document.getElementById('grade-practice-input').value = name;
+    document.getElementById('practice-dropdown').style.display = 'none';
+  }
+
+  function submitGrade() {
+    const student = document.getElementById('grade-student-input').value.trim();
+    const practice = document.getElementById('grade-practice-input').value.trim();
+    const status = document.getElementById('grade-status').value;
+    if (!student) { showToast('Выберите ученика'); return; }
+    if (!practice) { showToast('Выберите практику'); return; }
+
+    document.getElementById('grade-practice-input').value = '';
+    document.getElementById('grade-student-input').value = '';
+    showToast(status === 'accepted' ? 'Практика принята' : 'Отправлено на проверку');
+    renderGradesChart();
+  }
+
+  // ── Chart: visual bar chart of students ──
+  function renderGradesChart() {
+    const el = document.getElementById('grades-log');
+    const maxP = TOTAL_PRACTICES;
+    el.innerHTML = `
+      <div style="background:var(--surface); border:1px solid var(--border); border-radius:14px; padding:24px;">
+        <div style="font-size:12px; color:var(--text-dim); text-transform:uppercase; letter-spacing:1px; margin-bottom:18px;">Статистика по практикам</div>
+        ${students.map((s, si) => {
+          const accW = Math.round(s.accepted / maxP * 100);
+          const revW = Math.round(s.onReview / maxP * 100);
+          const lastName = s.name.split(' ')[0];
+          return `<div style="display:flex; align-items:center; gap:10px; margin-bottom:10px;">
+            <div style="width:90px; font-size:12px; color:var(--text-dim); white-space:nowrap; overflow:hidden; text-overflow:ellipsis;" title="${s.name}">${lastName}</div>
+            <div style="flex:1; height:20px; background:var(--surface-2); border-radius:6px; overflow:hidden; display:flex;">
+              <div style="height:100%; width:${accW}%; background:var(--accent); border-radius:6px 0 0 6px;"></div>
+              <div style="height:100%; width:${revW}%; background:#FBBF24;"></div>
+            </div>
+            <div style="min-width:55px; font-size:11px; text-align:right;">
+              <span style="color:var(--accent); font-weight:600;">${s.accepted}</span>
+              ${s.onReview > 0 ? `<span style="color:var(--warning);">+${s.onReview}</span>` : ''}
+            </div>
+            <div onclick="event.stopPropagation(); showStudentDetail(${si})" style="width:24px; height:24px; border-radius:6px; display:flex; align-items:center; justify-content:center; cursor:pointer; color:var(--text-dim); transition:all 0.15s; flex-shrink:0;" onmouseover="this.style.background='var(--accent-dim)'; this.style.color='var(--accent)'" onmouseout="this.style.background='none'; this.style.color='var(--text-dim)'">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M12 16v-4"/><path d="M12 8h.01"/></svg>
+            </div>
+          </div>`;
+        }).join('')}
+        <div style="display:flex; gap:16px; margin-top:14px; padding-top:12px; border-top:1px solid var(--border);">
+          <div style="display:flex; align-items:center; gap:6px; font-size:11px; color:var(--text-dim);">
+            <div style="width:10px; height:10px; border-radius:3px; background:var(--accent);"></div> Принято
+          </div>
+          <div style="display:flex; align-items:center; gap:6px; font-size:11px; color:var(--text-dim);">
+            <div style="width:10px; height:10px; border-radius:3px; background:#FBBF24;"></div> На проверке
+          </div>
+          <div style="font-size:11px; color:var(--text-dim); margin-left:auto;">из ${TOTAL_PRACTICES} практик</div>
+        </div>
+      </div>`;
+  }
+
+  function showStudentDetail(idx) {
+    const s = students[idx];
+    if (!s || !s.practices) return;
+
+    const rows = s.practices.map(p => {
+      const isAccepted = p.status === 'accepted';
+      const statusColor = isAccepted ? 'var(--accent)' : '#FBBF24';
+      const statusBg = isAccepted ? 'var(--accent-dim)' : '#FBBF2422';
+      const statusText = isAccepted ? 'Принята' : 'На проверке';
+      return `<div style="display:flex; align-items:center; gap:10px; padding:10px 0; border-bottom:1px solid var(--border);">
+        <div style="min-width:24px; font-size:12px; font-weight:600; color:var(--text-dim);">${p.n}</div>
+        <div style="flex:1; min-width:0;">
+          <div style="font-size:13px; font-weight:500;">${p.name}</div>
+          <div style="font-size:11px; color:var(--text-dim); margin-top:2px;">Отправлено: ${p.sent}${isAccepted ? ' · Принято: ' + p.accepted : ''}</div>
+        </div>
+        <div style="font-size:10px; padding:3px 10px; border-radius:99px; background:${statusBg}; color:${statusColor}; font-weight:500; flex-shrink:0;">${statusText}</div>
+      </div>`;
+    }).join('');
+
+    const remaining = TOTAL_PRACTICES - s.practices.length;
+    const remainingHTML = remaining > 0 ? `<div style="padding:12px 0; font-size:12px; color:var(--text-dim);">Ещё ${remaining} практик${remaining > 1 ? (remaining < 5 ? 'и' : '') : 'а'} не отправлено</div>` : '';
+
+    document.getElementById('student-detail-modal').innerHTML = `
+      <div style="background:var(--surface); border:1px solid var(--border); border-radius:16px; padding:28px; max-width:520px; width:90%; max-height:80vh; overflow-y:auto; box-shadow:0 24px 80px rgba(0,0,0,0.5);">
+        <div style="display:flex; justify-content:space-between; align-items:flex-start; margin-bottom:20px;">
+          <div>
+            <div style="font-family:'Fraunces',serif; font-size:20px; font-weight:600;">${s.name}</div>
+            <div style="font-size:13px; color:var(--accent); margin-top:2px;">${s.tg}</div>
+            <div style="font-size:12px; color:var(--text-dim); margin-top:4px;">Принято ${s.accepted} · На проверке ${s.onReview} · из ${TOTAL_PRACTICES} практик</div>
+          </div>
+          <div onclick="document.getElementById('student-detail-modal').style.display='none'" style="cursor:pointer; color:var(--text-dim); font-size:22px; line-height:1;">×</div>
+        </div>
+        <div style="height:6px; background:var(--surface-2); border-radius:99px; overflow:hidden; margin-bottom:20px; display:flex;">
+          <div style="height:100%; width:${Math.round(s.accepted/TOTAL_PRACTICES*100)}%; background:var(--accent); border-radius:99px 0 0 99px;"></div>
+          <div style="height:100%; width:${Math.round(s.onReview/TOTAL_PRACTICES*100)}%; background:#FBBF24;"></div>
+        </div>
+        ${rows}
+        ${remainingHTML}
+      </div>`;
+    document.getElementById('student-detail-modal').style.display = 'flex';
+  }
+
+  // ── Overview with TG handles ──
+  function renderGradesOverview() {
+    const el = document.getElementById('grades-overview');
+    const medals = ['🥇','🥈','🥉'];
+    el.innerHTML = `
+      <div style="background:var(--surface); border:1px solid var(--border); border-radius:14px; padding:20px;">
+        <div style="font-size:12px; color:var(--text-dim); text-transform:uppercase; letter-spacing:1px; margin-bottom:14px;">Обзор по ученикам</div>
+        ${students.map((s, i) => {
+          const isPodium = i < 3;
+          const initials = s.name.split(' ').map(w => w[0]).join('');
+          return `<div style="display:flex; align-items:center; gap:10px; padding:8px 0; border-bottom:1px solid var(--border);">
+            <div style="min-width:22px; text-align:center; font-size:${isPodium?'14':'11'}px;">${isPodium?medals[i]:i+1}</div>
+            <div style="width:26px; height:26px; border-radius:50%; background:var(--accent); display:flex; align-items:center; justify-content:center; font-weight:600; font-size:9px; color:var(--bg); flex-shrink:0;">${initials}</div>
+            <div style="flex:1; min-width:0;">
+              <div style="font-size:12px; font-weight:500; white-space:nowrap; overflow:hidden; text-overflow:ellipsis;">${s.name}</div>
+              <div style="font-size:10px; color:var(--text-dim);">${s.tg}</div>
+            </div>
+            <div style="text-align:right; flex-shrink:0;">
+              <div style="font-size:11px; color:var(--accent); font-weight:600;">${s.accepted}/${TOTAL_PRACTICES}</div>
+              ${s.onReview > 0 ? `<div style="font-size:9px; color:var(--warning);">+${s.onReview} проверка</div>` : ''}
+            </div>
+          </div>`;
+        }).join('')}
+      </div>`;
+  }
+
+  // ─── Roles & Users ───
+  const platformUsers = [
+    { email: 'katenovik@mail.ru', role: 'student', password: 'xK9m2pQ', date: '15 фев' },
+    { email: 'ruramires@gmail.com', role: 'student', password: 'aB3nR7w', date: '15 фев' },
+    { email: 'olesya.v@mail.ru', role: 'student', password: 'pL5kJ8x', date: '15 фев' },
+    { email: 'anna.kzl@gmail.com', role: 'curator', password: 'cD4mN9v', date: '10 фев' },
+    { email: 'd.morozov@mail.ru', role: 'curator', password: 'hF6qW2y', date: '10 фев' },
+  ];
+
+  function renderPlatformUsers() {
+    const el = document.getElementById('platform-users-list');
+    const roleLabelsMap = { student: 'Ученик', curator: 'Куратор', admin: 'Админ' };
+    const roleColors = { student: 'var(--accent)', curator: '#FBBF24', admin: '#FF4A6B' };
+
+    el.innerHTML = `
+      <div style="background:var(--surface); border:1px solid var(--border); border-radius:14px; padding:20px;">
+        <div style="font-size:12px; color:var(--text-dim); text-transform:uppercase; letter-spacing:1px; margin-bottom:14px;">Пользователи (${platformUsers.length})</div>
+        ${platformUsers.map((u, i) => `
+          <div style="display:flex; align-items:center; gap:10px; padding:10px 0; border-bottom:1px solid var(--border);">
+            <div style="flex:1; min-width:0;">
+              <div style="font-size:13px; font-weight:500; white-space:nowrap; overflow:hidden; text-overflow:ellipsis;">${u.email}</div>
+              <div style="font-size:11px; color:var(--text-dim);">Добавлен ${u.date}</div>
+            </div>
+            <select onchange="platformUsers[${i}].role=this.value; showToast('Роль обновлена')" style="background:var(--surface-2); border:1px solid var(--border); border-radius:6px; padding:4px 8px; color:var(--text); font-family:'Outfit',sans-serif; font-size:11px; outline:none;">
+              <option value="student" ${u.role==='student'?'selected':''}>Ученик</option>
+              <option value="curator" ${u.role==='curator'?'selected':''}>Куратор</option>
+            </select>
+            <div onclick="platformUsers.splice(${i},1); renderPlatformUsers(); showToast('Пользователь удалён')" style="cursor:pointer; color:var(--text-dim); font-size:16px; padding:0 4px;" onmouseover="this.style.color='#FF4A6B'" onmouseout="this.style.color='var(--text-dim)'">×</div>
+          </div>`).join('')}
+      </div>`;
+  }
+
+  function addPlatformUser() {
+    const email = document.getElementById('new-user-email').value.trim();
+    const role = document.getElementById('new-user-role').value;
+    if (!email || !email.includes('@')) { showToast('Введите корректный email'); return; }
+
+    const password = Math.random().toString(36).slice(-8);
+    const months = ['','янв','фев','мар','апр','мая','июн','июл','авг','сен','окт','ноя','дек'];
+    const d = new Date();
+    const dateStr = d.getDate() + ' ' + months[d.getMonth()+1];
+
+    platformUsers.push({ email, role, password, date: dateStr });
+    renderPlatformUsers();
+    document.getElementById('new-user-email').value = '';
+    showToast('Доступ отправлен на ' + email);
+  }
+
+  // ─── Curators Data ───
+  const curatorsData = [
+    { id: 1, name: 'Анна Козлова', desc: 'UI/UX дизайнер, 5 лет. Модули Figma и прототипирование.', tg: '@anna.kzl', color: '#A78BFA,#7C3AED', tags: ['🎯 Figma','📱 Mobile UI','⭐ 4.9'] },
+    { id: 2, name: 'Дмитрий Морозов', desc: 'Веб-дизайнер, 4 года. Модули композиция и сетки.', tg: '@d.morozov', color: '#7B73FF,#3B2FFF', tags: ['📐 Сетки','💻 100+ проектов','⭐ 4.8'] },
+    { id: 3, name: 'Елена Смирнова', desc: 'Арт-директор, 6 лет. Модули цвет и стилистика.', tg: '@elena.s', color: '#FF6B4A,#FF4A6B', tags: ['🎨 Брендинг','🏢 Ex-Charmer','⭐ 4.9'] },
+    { id: 4, name: 'Игорь Волков', desc: 'Продуктовый дизайнер, 3 года. Модули адаптив и портфолио.', tg: '@igor.v', color: '#FBBF24,#F59E0B', tags: ['🛠 Tilda Pro','📲 No-code','⭐ 4.7'] },
+  ];
+  let nextCuratorId = 5;
+
+  function renderCurators() {
+    const el = document.getElementById('curators-content');
+    const isAdmin = currentRole === 'admin';
+
+    let html = `
+    <div style="margin-top:24px; background:linear-gradient(135deg, var(--accent-dim), var(--surface)); border:1px solid var(--accent); border-radius:16px; padding:24px; position:relative; overflow:hidden; display:flex; flex-direction:column; align-items:center; text-align:center;">
+      <div style="position:absolute; top:12px; right:14px; font-size:9px; padding:3px 10px; background:var(--accent); color:var(--bg); border-radius:99px; font-weight:600; letter-spacing:0.5px; text-transform:uppercase;">Основатель</div>
+      <div style="width:80px; height:80px; border-radius:50%; background:linear-gradient(135deg, var(--accent), #7C3AED); display:flex; align-items:center; justify-content:center; font-size:28px; font-weight:700; color:var(--bg);">МЛ</div>
+      <div style="font-size:20px; font-weight:600; font-family:'Fraunces',serif; margin-top:14px;">Мария Ларионова</div>
+      <div style="font-size:13px; color:var(--text-dim); margin-top:6px; line-height:1.6; max-width:500px;">Основатель школы studio. 8 лет в веб-дизайне.</div>
+      <a href="https://t.me/" target="_blank" style="margin-top:10px; font-size:13px; color:var(--accent); text-decoration:none;">Telegram →</a>
+    </div>
+    <div style="margin-top:32px; font-size:12px; color:var(--text-dim); text-transform:uppercase; letter-spacing:1.5px; margin-bottom:16px;">Кураторы потока</div>
+    <div style="display:grid; grid-template-columns:repeat(auto-fill, minmax(200px, 1fr)); gap:12px;">`;
+
+    html += curatorsData.map(c => {
+      const initials = c.name.split(' ').map(w => w[0]).join('');
+      const adminBtns = isAdmin ? `
+        <div style="display:flex; gap:6px; margin-top:8px;">
+          <button onclick="event.stopPropagation(); editCurator(${c.id})" style="flex:1; padding:4px 8px; background:var(--surface-2); border:1px solid var(--border); border-radius:6px; font-size:10px; color:var(--text-dim); cursor:pointer; font-family:'Outfit',sans-serif;">Изменить</button>
+          <button onclick="event.stopPropagation(); deleteCurator(${c.id})" style="padding:4px 8px; background:none; border:1px solid var(--danger-dim); border-radius:6px; font-size:10px; color:var(--danger); cursor:pointer; font-family:'Outfit',sans-serif;">×</button>
+        </div>` : '';
+
+      return `<div style="background:var(--surface); border:1px solid var(--border); border-radius:14px; padding:20px; display:flex; flex-direction:column; align-items:center; text-align:center;">
+        <div style="width:56px; height:56px; border-radius:50%; background:linear-gradient(135deg, ${c.color}); display:flex; align-items:center; justify-content:center; font-size:20px; font-weight:700; color:var(--bg);">${initials}</div>
+        <div style="font-size:15px; font-weight:600; font-family:'Fraunces',serif; margin-top:12px;">${c.name}</div>
+        <div style="font-size:11px; color:var(--text-dim); margin-top:4px; line-height:1.5;">${c.desc}</div>
+        <div style="display:flex; flex-wrap:wrap; gap:4px; margin-top:8px; justify-content:center;">
+          ${c.tags.map(t => `<span style="font-size:9px; padding:2px 6px; background:var(--surface-2); border-radius:5px; color:var(--text-dim);">${t}</span>`).join('')}
+        </div>
+        <a href="https://t.me/" target="_blank" style="margin-top:8px; font-size:11px; color:var(--accent); text-decoration:none;">${c.tg}</a>
+        ${adminBtns}
+      </div>`;
+    }).join('');
+
+    if (isAdmin) {
+      html += `<div onclick="addCurator()" style="background:var(--surface); border:1px dashed var(--border); border-radius:14px; padding:20px; display:flex; flex-direction:column; align-items:center; justify-content:center; text-align:center; cursor:pointer; min-height:200px; transition:border-color 0.15s;" onmouseover="this.style.borderColor='var(--accent)'" onmouseout="this.style.borderColor='var(--border)'">
+        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="var(--text-dim)" stroke-width="2"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
+        <div style="font-size:13px; color:var(--text-dim); margin-top:8px;">Добавить куратора</div>
+      </div>`;
+    }
+
+    html += '</div>';
+    el.innerHTML = html;
+  }
+
+  function addCurator() {
+    curatorsData.push({ id: nextCuratorId++, name: 'Новый куратор', desc: 'Описание...', tg: '@handle', color: '#A78BFA,#7C3AED', tags: [] });
+    renderCurators();
+    showToast('Куратор добавлен');
+  }
+
+  function deleteCurator(id) {
+    const idx = curatorsData.findIndex(c => c.id === id);
+    if (idx > -1) {
+      const name = curatorsData[idx].name;
+      curatorsData.splice(idx, 1);
+      renderCurators();
+      showToast('Удалён: ' + name);
+    }
+  }
+
+  function editCurator(id) {
+    const c = curatorsData.find(x => x.id === id);
+    if (!c) return;
+    const newName = prompt('Имя куратора:', c.name);
+    if (newName) c.name = newName;
+    const newDesc = prompt('Описание:', c.desc);
+    if (newDesc) c.desc = newDesc;
+    const newTg = prompt('Telegram:', c.tg);
+    if (newTg) c.tg = newTg;
+    renderCurators();
+    showToast('Куратор обновлён');
+  }
+
+  // ─── Challenge Character ───
+  function getCharacter(points) {
+    if (points >= 300) return { emoji: '🦸', level: 'Герой продаж', msg: 'Ты машина! Клиенты сами тебя находят. Не останавливайся!' };
+    if (points >= 200) return { emoji: '🚀', level: 'Ракета', msg: 'Отличный темп! Ещё немного — и ты в топ-3!' };
+    if (points >= 100) return { emoji: '💪', level: 'Боец', msg: 'Хорошо идёшь! Попробуй сегодня отправить ещё 5 рассылок.' };
+    if (points >= 50) return { emoji: '🌱', level: 'Росток', msg: 'Начало положено! Каждый день — это +1 к опыту.' };
+    return { emoji: '🐣', level: 'Новичок', msg: 'Давай начнём! Первый шаг — отправить хотя бы одну рассылку.' };
+  }
+
+  // Init
+  renderNav();
+  renderCalendar();
+  renderStudents();
+  loadCheckState();
+  renderModulePills();
+  // Mark pre-checked rows
+  document.querySelectorAll('.lesson-check.checked').forEach(c => {
+    const row = c.closest('.lesson-row');
+    if (row) row.classList.add('completed');
+  });
+</script>
+
+<!-- Links Page -->
+<div class="view-lesson" id="page-links" style="display:none;">
+  <div class="back-btn" onclick="closeSubpage('links')">
+    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M19 12H5"/><path d="M12 19l-7-7 7-7"/></svg>
+    Назад к урокам
+  </div>
+  <div class="lesson-content">
+    <h2>Ссылки</h2>
+    <div style="margin-top:20px; display:flex; flex-direction:column; gap:10px; max-width:480px;">
+
+      <a href="https://t.me/" target="_blank" style="text-decoration:none;">
+        <div style="display:flex; align-items:center; gap:14px; padding:16px 20px; background:var(--surface); border:1px solid var(--border); border-radius:12px; cursor:pointer; transition:all 0.2s;">
+          <div style="width:44px; height:44px; border-radius:10px; background:#2AABEE22; display:flex; align-items:center; justify-content:center; font-size:22px; flex-shrink:0;">📢</div>
+          <div style="flex:1;">
+            <div style="font-size:14px; font-weight:500; color:var(--text);">Канал оповещений</div>
+            <div style="font-size:12px; color:var(--text-dim); margin-top:2px;">Telegram · все новости и обновления курса</div>
+          </div>
+          <div style="color:var(--accent); font-size:18px;">→</div>
+        </div>
+      </a>
+
+      <a href="https://t.me/" target="_blank" style="text-decoration:none;">
+        <div style="display:flex; align-items:center; gap:14px; padding:16px 20px; background:var(--surface); border:1px solid var(--border); border-radius:12px; cursor:pointer; transition:all 0.2s;">
+          <div style="width:44px; height:44px; border-radius:10px; background:#A78BFA22; display:flex; align-items:center; justify-content:center; font-size:22px; flex-shrink:0;">💬</div>
+          <div style="flex:1;">
+            <div style="font-size:14px; font-weight:500; color:var(--text);">Общий чат потока</div>
+            <div style="font-size:12px; color:var(--text-dim); margin-top:2px;">Telegram · общение, вопросы, поддержка</div>
+          </div>
+          <div style="color:var(--accent); font-size:18px;">→</div>
+        </div>
+      </a>
+
+    </div>
+  </div>
+</div>
+
+<!-- Curators Page -->
+<div class="view-lesson" id="page-curators" style="display:none; max-width:1000px;">
+  <div class="back-btn" onclick="closeSubpage('curators')">
+    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M19 12H5"/><path d="M12 19l-7-7 7-7"/></svg>
+    Назад к программе
+  </div>
+  <div style="max-width:920px;">
+    <h2 style="font-family:'Fraunces',serif; font-size:28px; font-weight:700;">Команда курса</h2>
+    <div id="curators-content"></div>
+  </div>
+</div>
+
+<!-- Progress Page -->
+<!-- Roles Page -->
+<div class="view-lesson" id="page-roles" style="display:none; max-width:none;">
+  <div class="back-btn" onclick="closeSubpage('roles')">
+    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M19 12H5"/><path d="M12 19l-7-7 7-7"/></svg>
+    Назад к программе
+  </div>
+  <div style="display:flex; gap:28px; align-items:flex-start;">
+    <div style="flex:1; min-width:0; max-width:560px;">
+      <h2 style="font-family:'Fraunces',serif; font-size:28px; font-weight:700;">Роли и пользователи</h2>
+      <div style="font-size:14px; color:var(--text-dim); margin-top:4px;">Добавление пользователей и назначение ролей</div>
+
+      <!-- Add user form -->
+      <div style="margin-top:24px; background:var(--surface); border:1px solid var(--border); border-radius:14px; padding:24px;">
+        <div style="font-size:12px; color:var(--text-dim); text-transform:uppercase; letter-spacing:1px; margin-bottom:16px;">Новый пользователь</div>
+        <div style="margin-bottom:14px;">
+          <label style="font-size:13px; color:var(--text-dim); display:block; margin-bottom:6px;">Email</label>
+          <input id="new-user-email" type="email" placeholder="student@email.com" style="width:100%; background:var(--surface-2); border:1px solid var(--border); border-radius:10px; padding:10px 14px; color:var(--text); font-family:'Outfit',sans-serif; font-size:14px; outline:none;">
+        </div>
+        <div style="margin-bottom:16px;">
+          <label style="font-size:13px; color:var(--text-dim); display:block; margin-bottom:6px;">Роль</label>
+          <select id="new-user-role" style="width:100%; background:var(--surface-2); border:1px solid var(--border); border-radius:10px; padding:10px 14px; color:var(--text); font-family:'Outfit',sans-serif; font-size:14px; outline:none;">
+            <option value="student">Ученик</option>
+            <option value="curator">Куратор</option>
+          </select>
+        </div>
+        <button onclick="addPlatformUser()" style="padding:10px 24px; background:var(--accent); color:var(--bg); border:none; border-radius:10px; font-family:'Outfit',sans-serif; font-size:14px; font-weight:500; cursor:pointer;">Добавить и отправить доступ</button>
+      </div>
+    </div>
+
+    <!-- Right: users list -->
+    <div style="width:380px; flex-shrink:0; position:sticky; top:36px; align-self:flex-start;">
+      <div id="platform-users-list"></div>
+    </div>
+  </div>
+</div>
+
+<!-- Settings Page -->
+<div class="view-lesson" id="page-settings" style="display:none;">
+  <div class="back-btn" onclick="closeSubpage('settings')">
+    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M19 12H5"/><path d="M12 19l-7-7 7-7"/></svg>
+    Назад к программе
+  </div>
+  <div class="lesson-content" style="max-width:520px;">
+    <h2>Настройки</h2>
+
+    <!-- Avatar -->
+    <div style="margin-top:28px; display:flex; align-items:center; gap:20px;">
+      <div id="settings-avatar" style="width:80px; height:80px; border-radius:50%; background:linear-gradient(135deg, var(--accent), #7C3AED); display:flex; align-items:center; justify-content:center; font-size:28px; font-weight:700; color:var(--bg); flex-shrink:0; position:relative; cursor:pointer;" onclick="document.getElementById('avatar-upload').click()">
+        У
+        <div style="position:absolute; bottom:0; right:0; width:24px; height:24px; border-radius:50%; background:var(--surface); border:2px solid var(--border); display:flex; align-items:center; justify-content:center;">
+          <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="var(--text-dim)" stroke-width="2"><path d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z"/><circle cx="12" cy="13" r="4"/></svg>
+        </div>
+      </div>
+      <input type="file" id="avatar-upload" accept="image/*" style="display:none;" onchange="handleAvatarUpload(this)">
+      <div>
+        <div style="font-size:16px; font-weight:500;" id="settings-display-name">Ученик</div>
+        <div style="font-size:13px; color:var(--text-dim);">Нажми на аватарку, чтобы загрузить фото</div>
+      </div>
+    </div>
+
+    <!-- Name fields -->
+    <div style="margin-top:28px; background:var(--surface); border:1px solid var(--border); border-radius:14px; padding:24px;">
+      <div style="font-size:12px; color:var(--text-dim); text-transform:uppercase; letter-spacing:1px; margin-bottom:16px;">Личные данные</div>
+
+      <div style="margin-bottom:14px;">
+        <label style="font-size:13px; color:var(--text-dim); display:block; margin-bottom:6px;">Имя</label>
+        <input id="settings-fname" type="text" value="Ученик" style="width:100%; background:var(--surface-2); border:1px solid var(--border); border-radius:10px; padding:10px 14px; color:var(--text); font-family:'Outfit',sans-serif; font-size:14px; outline:none; transition:border-color 0.15s;" onfocus="this.style.borderColor='var(--accent)'" onblur="this.style.borderColor='var(--border)'">
+      </div>
+
+      <div style="margin-bottom:14px;">
+        <label style="font-size:13px; color:var(--text-dim); display:block; margin-bottom:6px;">Фамилия</label>
+        <input id="settings-lname" type="text" value="" placeholder="Введи фамилию" style="width:100%; background:var(--surface-2); border:1px solid var(--border); border-radius:10px; padding:10px 14px; color:var(--text); font-family:'Outfit',sans-serif; font-size:14px; outline:none; transition:border-color 0.15s;" onfocus="this.style.borderColor='var(--accent)'" onblur="this.style.borderColor='var(--border)'">
+      </div>
+
+      <div>
+        <label style="font-size:13px; color:var(--text-dim); display:block; margin-bottom:6px;">Email</label>
+        <input id="settings-email" type="email" value="student@example.com" style="width:100%; background:var(--surface-2); border:1px solid var(--border); border-radius:10px; padding:10px 14px; color:var(--text); font-family:'Outfit',sans-serif; font-size:14px; outline:none; transition:border-color 0.15s;" onfocus="this.style.borderColor='var(--accent)'" onblur="this.style.borderColor='var(--border)'">
+      </div>
+
+      <button onclick="saveSettings()" style="margin-top:16px; padding:10px 24px; background:var(--accent); color:var(--bg); border:none; border-radius:10px; font-family:'Outfit',sans-serif; font-size:14px; font-weight:500; cursor:pointer;">Сохранить</button>
+    </div>
+
+    <!-- Password -->
+    <div style="margin-top:16px; background:var(--surface); border:1px solid var(--border); border-radius:14px; padding:24px;">
+      <div style="font-size:12px; color:var(--text-dim); text-transform:uppercase; letter-spacing:1px; margin-bottom:16px;">Безопасность</div>
+
+      <div style="margin-bottom:14px;">
+        <label style="font-size:13px; color:var(--text-dim); display:block; margin-bottom:6px;">Текущий пароль</label>
+        <input type="password" placeholder="••••••••" style="width:100%; background:var(--surface-2); border:1px solid var(--border); border-radius:10px; padding:10px 14px; color:var(--text); font-family:'Outfit',sans-serif; font-size:14px; outline:none; transition:border-color 0.15s;" onfocus="this.style.borderColor='var(--accent)'" onblur="this.style.borderColor='var(--border)'">
+      </div>
+
+      <div style="margin-bottom:14px;">
+        <label style="font-size:13px; color:var(--text-dim); display:block; margin-bottom:6px;">Новый пароль</label>
+        <input type="password" placeholder="Минимум 8 символов" style="width:100%; background:var(--surface-2); border:1px solid var(--border); border-radius:10px; padding:10px 14px; color:var(--text); font-family:'Outfit',sans-serif; font-size:14px; outline:none; transition:border-color 0.15s;" onfocus="this.style.borderColor='var(--accent)'" onblur="this.style.borderColor='var(--border)'">
+      </div>
+
+      <div style="display:flex; gap:10px; align-items:center;">
+        <button onclick="showToast('Пароль обновлён')" style="padding:10px 24px; background:var(--accent); color:var(--bg); border:none; border-radius:10px; font-family:'Outfit',sans-serif; font-size:14px; font-weight:500; cursor:pointer;">Сменить пароль</button>
+        <button onclick="showToast('Ссылка для восстановления отправлена на почту')" style="padding:10px 20px; background:none; color:var(--accent); border:1px solid var(--border); border-radius:10px; font-family:'Outfit',sans-serif; font-size:13px; cursor:pointer; transition:border-color 0.15s;" onmouseover="this.style.borderColor='var(--accent)'" onmouseout="this.style.borderColor='var(--border)'">Забыли пароль?</button>
+      </div>
+    </div>
+
+    <!-- Logout -->
+    <div style="margin-top:16px; background:var(--surface); border:1px solid var(--border); border-radius:14px; padding:24px; display:flex; align-items:center; justify-content:space-between;">
+      <div>
+        <div style="font-size:14px; font-weight:500;">Выйти из профиля</div>
+        <div style="font-size:12px; color:var(--text-dim); margin-top:2px;">Вы будете перенаправлены на страницу входа</div>
+      </div>
+      <button onclick="showToast('Вы вышли из профиля')" style="padding:9px 20px; background:none; color:var(--danger); border:1px solid var(--danger-dim); border-radius:10px; font-family:'Outfit',sans-serif; font-size:13px; font-weight:500; cursor:pointer; transition:all 0.15s;" onmouseover="this.style.background='#FF4A6B22'" onmouseout="this.style.background='none'">Выйти</button>
+    </div>
+
+  </div>
+</div>
+
+<!-- Challenge Page -->
+<div class="view-lesson" id="page-challenge" style="display:none; max-width:none;">
+  <div class="back-btn" onclick="closeSubpage('challenge')">
+    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M19 12H5"/><path d="M12 19l-7-7 7-7"/></svg>
+    Назад к программе
+  </div>
+  <div style="display:flex; gap:32px; align-items:flex-start;">
+    <!-- Left: content -->
+    <div style="flex:1; min-width:0;">
+      <h2 style="font-family:'Fraunces',serif; font-size:28px; font-weight:700; display:flex; align-items:center; gap:10px;">⚡ Челлендж: Поиск клиентов</h2>
+      <div style="font-size:14px; color:var(--text-dim); margin-top:4px;">21-дневный челлендж · Зарабатывай баллы за активность</div>
+
+      <div id="challenge-stats" style="margin-top:24px;"></div>
+      <div id="challenge-form" style="margin-top:24px;"></div>
+      <div id="challenge-log" style="margin-top:24px;"></div>
+    </div>
+    <!-- Right: sticky ranking -->
+    <div style="width:340px; flex-shrink:0; position:sticky; top:36px; align-self:flex-start;">
+      <div id="challenge-character"></div>
+      <div id="challenge-ranking"></div>
+    </div>
+  </div>
+</div>
+
+<!-- Admin: Content Management -->
+<div class="view-lesson" id="page-admin-content" style="display:none;">
+  <div class="back-btn" onclick="closeSubpage('admin-content')">
+    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M19 12H5"/><path d="M12 19l-7-7 7-7"/></svg>
+    Назад
+  </div>
+  <div class="lesson-content" style="max-width:none;">
+    <h2>Управление контентом</h2>
+    <div style="font-size:14px; color:var(--text-dim); margin-top:4px;">Загрузка и редактирование материалов программы</div>
+
+    <div style="margin-top:24px; display:grid; grid-template-columns:repeat(auto-fill, minmax(320px, 1fr)); gap:12px;">
+      <div style="background:var(--surface); border:1px solid var(--border); border-radius:14px; padding:20px; display:flex; align-items:center; justify-content:space-between;">
+        <div>
+          <div style="font-size:15px; font-weight:500;">Модули и уроки</div>
+          <div style="font-size:12px; color:var(--text-dim); margin-top:2px;">Добавлять, редактировать, удалять модули и уроки</div>
+        </div>
+        <button onclick="showToast('Редактор модулей — в разработке')" style="padding:8px 18px; background:var(--accent); color:var(--bg); border:none; border-radius:8px; font-family:'Outfit',sans-serif; font-size:13px; cursor:pointer;">Открыть</button>
+      </div>
+
+      <div style="background:var(--surface); border:1px solid var(--border); border-radius:14px; padding:20px; display:flex; align-items:center; justify-content:space-between;">
+        <div>
+          <div style="font-size:15px; font-weight:500;">Загрузка видео</div>
+          <div style="font-size:12px; color:var(--text-dim); margin-top:2px;">Загружать видеоуроки и привязывать к модулям</div>
+        </div>
+        <button onclick="showToast('Загрузка видео — в разработке')" style="padding:8px 18px; background:var(--accent); color:var(--bg); border:none; border-radius:8px; font-family:'Outfit',sans-serif; font-size:13px; cursor:pointer;">Загрузить</button>
+      </div>
+
+      <div style="background:var(--surface); border:1px solid var(--border); border-radius:14px; padding:20px; display:flex; align-items:center; justify-content:space-between;">
+        <div>
+          <div style="font-size:15px; font-weight:500;">Практики и тесты</div>
+          <div style="font-size:12px; color:var(--text-dim); margin-top:2px;">Создавать и редактировать практические задания</div>
+        </div>
+        <button onclick="showToast('Редактор практик — в разработке')" style="padding:8px 18px; background:var(--accent); color:var(--bg); border:none; border-radius:8px; font-family:'Outfit',sans-serif; font-size:13px; cursor:pointer;">Открыть</button>
+      </div>
+
+      <div style="background:var(--surface); border:1px solid var(--border); border-radius:14px; padding:20px; display:flex; align-items:center; justify-content:space-between;">
+        <div>
+          <div style="font-size:15px; font-weight:500;">Расписание и календарь</div>
+          <div style="font-size:12px; color:var(--text-dim); margin-top:2px;">Настроить даты выхода материалов и эфиров</div>
+        </div>
+        <button onclick="showToast('Редактор расписания — в разработке')" style="padding:8px 18px; background:var(--accent); color:var(--bg); border:none; border-radius:8px; font-family:'Outfit',sans-serif; font-size:13px; cursor:pointer;">Открыть</button>
+      </div>
+
+      <div style="background:var(--surface); border:1px solid var(--border); border-radius:14px; padding:20px; display:flex; align-items:center; justify-content:space-between;">
+        <div>
+          <div style="font-size:15px; font-weight:500;">Управление учениками</div>
+          <div style="font-size:12px; color:var(--text-dim); margin-top:2px;">Добавлять, блокировать, менять группы</div>
+        </div>
+        <button onclick="showToast('Управление учениками — в разработке')" style="padding:8px 18px; background:var(--accent); color:var(--bg); border:none; border-radius:8px; font-family:'Outfit',sans-serif; font-size:13px; cursor:pointer;">Открыть</button>
+      </div>
+
+      <div style="background:var(--surface); border:1px solid var(--border); border-radius:14px; padding:20px; display:flex; align-items:center; justify-content:space-between;">
+        <div>
+          <div style="font-size:15px; font-weight:500;">Челлендж</div>
+          <div style="font-size:12px; color:var(--text-dim); margin-top:2px;">Настроить разбаловку, сроки, призы</div>
+        </div>
+        <button onclick="showToast('Настройки челленджа — в разработке')" style="padding:8px 18px; background:var(--accent); color:var(--bg); border:none; border-radius:8px; font-family:'Outfit',sans-serif; font-size:13px; cursor:pointer;">Открыть</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- Curator: Student Grades -->
+<div class="view-lesson" id="page-curator-grades" style="display:none; max-width:none;">
+  <div class="back-btn" onclick="closeSubpage('curator-grades')">
+    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M19 12H5"/><path d="M12 19l-7-7 7-7"/></svg>
+    Назад
+  </div>
+  <div style="display:flex; gap:28px; align-items:flex-start;">
+    <!-- Left: form + log -->
+    <div style="flex:1; min-width:0; max-width:580px;">
+      <h2 style="font-family:'Fraunces',serif; font-size:28px; font-weight:700;">Успеваемость</h2>
+      <div style="font-size:14px; color:var(--text-dim); margin-top:4px;">Отметить выполнение практики учеником</div>
+
+      <!-- Form -->
+      <div style="margin-top:24px; background:var(--surface); border:1px solid var(--border); border-radius:14px; padding:24px;">
+        <div style="font-size:12px; color:var(--text-dim); text-transform:uppercase; letter-spacing:1px; margin-bottom:16px;">Новая отметка</div>
+
+        <div style="margin-bottom:14px; position:relative;">
+          <label style="font-size:13px; color:var(--text-dim); display:block; margin-bottom:6px;">Ученик</label>
+          <input id="grade-student-input" type="text" placeholder="Имя или @telegram..." autocomplete="off" oninput="filterStudents(this.value)" onfocus="document.getElementById('student-dropdown').style.display='block'" style="width:100%; background:var(--surface-2); border:1px solid var(--border); border-radius:10px; padding:10px 14px; color:var(--text); font-family:'Outfit',sans-serif; font-size:14px; outline:none;">
+          <div id="student-dropdown" style="display:none; position:absolute; top:100%; left:0; right:0; background:var(--surface); border:1px solid var(--border); border-radius:10px; margin-top:4px; max-height:200px; overflow-y:auto; z-index:50;"></div>
+        </div>
+
+        <div style="margin-bottom:14px; position:relative;">
+          <label style="font-size:13px; color:var(--text-dim); display:block; margin-bottom:6px;">Практика</label>
+          <input id="grade-practice-input" type="text" placeholder="Начните вводить название..." autocomplete="off" oninput="filterPractices(this.value)" onfocus="document.getElementById('practice-dropdown').style.display='block'" style="width:100%; background:var(--surface-2); border:1px solid var(--border); border-radius:10px; padding:10px 14px; color:var(--text); font-family:'Outfit',sans-serif; font-size:14px; outline:none;">
+          <div id="practice-dropdown" style="display:none; position:absolute; top:100%; left:0; right:0; background:var(--surface); border:1px solid var(--border); border-radius:10px; margin-top:4px; max-height:200px; overflow-y:auto; z-index:50;"></div>
+        </div>
+
+        <div style="display:grid; grid-template-columns:1fr 1fr; gap:12px; margin-bottom:16px;">
+          <div>
+            <label style="font-size:13px; color:var(--text-dim); display:block; margin-bottom:6px;">Дата сдачи</label>
+            <input id="grade-date" type="date" value="2026-03-07" style="width:100%; background:var(--surface-2); border:1px solid var(--border); border-radius:10px; padding:10px 14px; color:var(--text); font-family:'Outfit',sans-serif; font-size:14px; outline:none;">
+          </div>
+          <div>
+            <label style="font-size:13px; color:var(--text-dim); display:block; margin-bottom:6px;">Статус</label>
+            <select id="grade-status" style="width:100%; background:var(--surface-2); border:1px solid var(--border); border-radius:10px; padding:10px 14px; color:var(--text); font-family:'Outfit',sans-serif; font-size:14px; outline:none;">
+              <option value="accepted">Практика принята</option>
+              <option value="review">На проверке</option>
+            </select>
+          </div>
+        </div>
+
+        <button onclick="submitGrade()" style="padding:10px 24px; background:var(--accent); color:var(--bg); border:none; border-radius:10px; font-family:'Outfit',sans-serif; font-size:14px; font-weight:500; cursor:pointer;">Сохранить</button>
+      </div>
+
+      <!-- Recent grades log -->
+      <div id="grades-log" style="margin-top:20px;"></div>
+    </div>
+
+    <!-- Right: student overview sticky -->
+    <div style="width:320px; flex-shrink:0; position:sticky; top:36px; align-self:flex-start;">
+      <div id="grades-overview"></div>
+    </div>
+  </div>
+</div>
+
+<!-- Search Overlay -->
+<div class="search-overlay" id="search-overlay" onclick="if(event.target===this)closeSearch()">
+  <div class="search-modal">
+    <div class="search-input-wrap">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><path d="M21 21l-4.35-4.35"/></svg>
+      <input class="search-input" id="search-input" placeholder="Поиск по урокам, практикам, тестам..." oninput="doSearch(this.value)" autocomplete="off">
+      <button class="search-close" onclick="closeSearch()">Esc</button>
+    </div>
+    <div class="search-results" id="search-results">
+      <div class="search-empty">Начните вводить название урока или темы</div>
+    </div>
+  </div>
+</div>
+
+<!-- Admin Edit Modal -->
+<div id="edit-modal" class="modal-overlay">
+  <div style="background:var(--surface); border:1px solid var(--border); border-radius:16px; padding:32px; max-width:480px; width:90%; box-shadow:0 24px 80px rgba(0,0,0,0.5); max-height:85vh; overflow-y:auto;">
+    <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:20px;">
+      <div style="font-family:'Fraunces',serif; font-size:20px; font-weight:600;">Редактирование урока</div>
+      <div onclick="closeEditModal()" style="cursor:pointer; color:var(--text-dim); font-size:20px;">×</div>
+    </div>
+
+    <div style="margin-bottom:14px;">
+      <label style="font-size:12px; color:var(--text-dim); display:block; margin-bottom:6px;">Заголовок</label>
+      <input id="edit-title" type="text" style="width:100%; background:var(--surface-2); border:1px solid var(--border); border-radius:10px; padding:10px 14px; color:var(--text); font-family:'Outfit',sans-serif; font-size:14px; outline:none;" onfocus="this.style.borderColor='var(--accent)'" onblur="this.style.borderColor='var(--border)'">
+    </div>
+
+    <div style="margin-bottom:14px;">
+      <label style="font-size:12px; color:var(--text-dim); display:block; margin-bottom:6px;">Ссылка на видео (YouTube)</label>
+      <input id="edit-video" type="text" placeholder="https://www.youtube.com/watch?v=..." style="width:100%; background:var(--surface-2); border:1px solid var(--border); border-radius:10px; padding:10px 14px; color:var(--text); font-family:'Outfit',sans-serif; font-size:14px; outline:none;" onfocus="this.style.borderColor='var(--accent)'" onblur="this.style.borderColor='var(--border)'">
+    </div>
+
+    <div style="margin-bottom:14px;">
+      <label style="font-size:12px; color:var(--text-dim); display:block; margin-bottom:6px;">Описание</label>
+      <textarea id="edit-desc" rows="3" placeholder="Описание урока..." style="width:100%; background:var(--surface-2); border:1px solid var(--border); border-radius:10px; padding:10px 14px; color:var(--text); font-family:'Outfit',sans-serif; font-size:13px; outline:none; resize:vertical;" onfocus="this.style.borderColor='var(--accent)'" onblur="this.style.borderColor='var(--border)'"></textarea>
+    </div>
+
+    <div style="display:grid; grid-template-columns:1fr 1fr; gap:12px; margin-bottom:14px;">
+      <div>
+        <label style="font-size:12px; color:var(--text-dim); display:block; margin-bottom:6px;">Модуль</label>
+        <select id="edit-module" style="width:100%; background:var(--surface-2); border:1px solid var(--border); border-radius:10px; padding:10px 14px; color:var(--text); font-family:'Outfit',sans-serif; font-size:13px; outline:none;">
+          <option>Модуль 1 · Введение</option>
+          <option>Модуль 2 · Композиция</option>
+          <option>Модуль 3 · Типографика</option>
+          <option>Модуль 4 · Цвет</option>
+          <option>Модуль 5 · Figma</option>
+          <option>Модуль 6 · Адаптив</option>
+          <option>Модуль 7 · Портфолио</option>
+          <option>Модуль 8 · Финальный</option>
+        </select>
+      </div>
+      <div>
+        <label style="font-size:12px; color:var(--text-dim); display:block; margin-bottom:6px;">Дата публикации</label>
+        <input id="edit-date" type="date" style="width:100%; background:var(--surface-2); border:1px solid var(--border); border-radius:10px; padding:10px 14px; color:var(--text); font-family:'Outfit',sans-serif; font-size:13px; outline:none;">
+      </div>
+    </div>
+
+    <div style="margin-bottom:20px;">
+      <label style="font-size:12px; color:var(--text-dim); display:block; margin-bottom:6px;">Тип материала</label>
+      <div style="display:flex; flex-wrap:wrap; gap:8px;">
+        <label style="flex:1; min-width:70px; display:flex; align-items:center; justify-content:center; gap:4px; padding:8px; background:var(--surface-2); border:1px solid var(--border); border-radius:8px; cursor:pointer; font-size:11px; color:var(--text-dim);"><input type="radio" name="edit-type" value="video" checked style="accent-color:var(--accent);">📹 Урок</label>
+        <label style="flex:1; min-width:70px; display:flex; align-items:center; justify-content:center; gap:4px; padding:8px; background:var(--surface-2); border:1px solid var(--border); border-radius:8px; cursor:pointer; font-size:11px; color:var(--text-dim);"><input type="radio" name="edit-type" value="practice" style="accent-color:var(--accent);">✏️ Практика</label>
+        <label style="flex:1; min-width:70px; display:flex; align-items:center; justify-content:center; gap:4px; padding:8px; background:var(--surface-2); border:1px solid var(--border); border-radius:8px; cursor:pointer; font-size:11px; color:var(--text-dim);"><input type="radio" name="edit-type" value="quiz" style="accent-color:var(--accent);">🧠 Тест</label>
+        <label style="flex:1; min-width:70px; display:flex; align-items:center; justify-content:center; gap:4px; padding:8px; background:var(--surface-2); border:1px solid var(--border); border-radius:8px; cursor:pointer; font-size:11px; color:var(--text-dim);"><input type="radio" name="edit-type" value="workshop" style="accent-color:var(--accent);">🛠 Воркшоп</label>
+        <label style="flex:1; min-width:70px; display:flex; align-items:center; justify-content:center; gap:4px; padding:8px; background:var(--surface-2); border:1px solid var(--border); border-radius:8px; cursor:pointer; font-size:11px; color:var(--text-dim);"><input type="radio" name="edit-type" value="stream" style="accent-color:var(--accent);">🔴 Эфир</label>
+        <label style="flex:1; min-width:70px; display:flex; align-items:center; justify-content:center; gap:4px; padding:8px; background:var(--surface-2); border:1px solid var(--border); border-radius:8px; cursor:pointer; font-size:11px; color:var(--text-dim);"><input type="radio" name="edit-type" value="tea" style="accent-color:var(--accent);">🍵 Чайный</label>
+      </div>
+    </div>
+
+    <div style="display:flex; gap:10px;">
+      <button onclick="saveEdit()" style="flex:1; padding:10px; background:var(--accent); color:var(--bg); border:none; border-radius:10px; font-family:'Outfit',sans-serif; font-size:14px; font-weight:500; cursor:pointer;">Сохранить</button>
+      <button onclick="closeEditModal()" style="padding:10px 20px; background:none; border:1px solid var(--border); border-radius:10px; color:var(--text-dim); font-family:'Outfit',sans-serif; font-size:13px; cursor:pointer;">Отмена</button>
+    </div>
+  </div>
+</div>
+
+<!-- Logout Modal -->
+<div id="logout-modal" class="modal-overlay">
+  <div style="background:var(--surface); border:1px solid var(--border); border-radius:16px; padding:32px; max-width:360px; width:90%; text-align:center; box-shadow:0 24px 80px rgba(0,0,0,0.5);">
+    <div style="width:48px; height:48px; border-radius:50%; background:var(--danger-dim); display:flex; align-items:center; justify-content:center; margin:0 auto 16px;">
+      <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="var(--danger)" stroke-width="2"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><polyline points="16 17 21 12 16 7"/><line x1="21" y1="12" x2="9" y2="12"/></svg>
+    </div>
+    <div style="font-family:'Fraunces',serif; font-size:20px; font-weight:600; margin-bottom:8px;">Выйти с платформы?</div>
+    <div style="font-size:14px; color:var(--text-dim); margin-bottom:24px; line-height:1.5;">Вы уверены, что хотите выйти? Для повторного входа потребуется логин и пароль.</div>
+    <div style="display:flex; gap:10px; justify-content:center;">
+      <button onclick="closeLogoutModal()" style="flex:1; padding:10px 20px; background:var(--surface-2); color:var(--text); border:1px solid var(--border); border-radius:10px; font-family:'Outfit',sans-serif; font-size:14px; font-weight:500; cursor:pointer; transition:border-color 0.15s;" onmouseover="this.style.borderColor='var(--accent)'" onmouseout="this.style.borderColor='var(--border)'">Остаться</button>
+      <button onclick="confirmLogout()" style="flex:1; padding:10px 20px; background:var(--danger); color:#fff; border:none; border-radius:10px; font-family:'Outfit',sans-serif; font-size:14px; font-weight:500; cursor:pointer; transition:opacity 0.15s;" onmouseover="this.style.opacity='0.85'" onmouseout="this.style.opacity='1'">Выйти</button>
+    </div>
+  </div>
+</div>
+
+<!-- Congrats Modal -->
+<div id="congrats-modal" class="modal-overlay modal-overlay--heavy" onclick="if(event.target===this)this.style.display='none'"></div>
+
+<!-- Student Detail Modal -->
+<div id="student-detail-modal" class="modal-overlay" onclick="if(event.target===this)this.style.display='none'"></div>
+
+<div class="toast" id="toast">
+  <div class="toast-icon">✓</div>
+  <span id="toast-text">Урок отмечен!</span>
+</div>
+
+</body>
+</html>
